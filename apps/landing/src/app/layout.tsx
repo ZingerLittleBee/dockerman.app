@@ -130,7 +130,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      className={`${geistMono.variable} ${instrumentSerif.variable}`}
+      className={`${inter.variable} ${geistMono.variable} ${instrumentSerif.variable}`}
       lang={defaultLocale}
       suppressHydrationWarning
     >
@@ -146,7 +146,7 @@ export default function RootLayout({
         )}
       </head>
       <body
-        className={`${inter.variable} min-h-screen scroll-auto bg-dm-bg antialiased selection:bg-[color-mix(in_srgb,var(--color-dm-accent-2)_22%,transparent)] selection:text-dm-ink`}
+        className="min-h-screen scroll-auto bg-dm-bg antialiased selection:bg-[color-mix(in_srgb,var(--color-dm-accent-2)_22%,transparent)] selection:text-dm-ink"
       >
         {children}
         {process.env.NODE_ENV === 'development' ? <AgentationClient /> : null}

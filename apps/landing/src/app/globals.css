@@ -302,11 +302,6 @@
 }
 
 /* Font settings based on language */
-html[lang="en"],
-html[lang="en"] body {
-  font-family: var(--font-inter), system-ui, sans-serif;
-}
-
 html[lang="zh"],
 html[lang="zh"] body {
   font-family:
