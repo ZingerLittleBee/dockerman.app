@@ -70,6 +70,13 @@ const slugBoundaryPattern = /^-+|-+$/g
 const slugSeparatorPattern = /[^\p{Letter}\p{Number}]+/gu
 const trailingColonPattern = /[:：]\s*$/
 const versionPrefixPattern = /^v/i
+const sectionToneKeywords: [ChangelogSectionTone, string[]][] = [
+  ['feature', ['feature', '功能', '機能', 'funcion', 'característica', 'novedad']],
+  ['improvement', ['improvement', '改进', '改善', 'mejora']],
+  ['bugfix', ['bug', '修复', '修正', 'correcci']],
+  ['performance', ['performance', '性能', 'パフォーマンス', 'rendimiento']],
+  ['localization', ['international', 'i18n', '国际化', '国際化', 'internacionaliz']]
+]
 
 function normalizeWhitespace(value: string) {
   return value.replace(/\s+/g, ' ').trim()
@@ -93,32 +100,10 @@ function createId(value: string) {
 
 function getSectionTone(title: string): ChangelogSectionTone {
   const normalizedTitle = title.toLowerCase()
-
-  if (normalizedTitle.includes('feature') || title.includes('新功能')) {
-    return 'feature'
-  }
-
-  if (normalizedTitle.includes('improvement') || title.includes('改进')) {
-    return 'improvement'
-  }
-
-  if (normalizedTitle.includes('bug') || title.includes('修复')) {
-    return 'bugfix'
-  }
-
-  if (normalizedTitle.includes('performance') || title.includes('性能')) {
-    return 'performance'
-  }
-
-  if (
-    normalizedTitle.includes('international') ||
-    normalizedTitle.includes('i18n') ||
-    title.includes('国际化')
-  ) {
-    return 'localization'
-  }
-
-  return 'other'
+  const match = sectionToneKeywords.find(([, keywords]) =>
+    keywords.some((keyword) => normalizedTitle.includes(keyword))
+  )
+  return match ? match[0] : 'other'
 }
 
 function parseItem(rawItem: string): ChangelogItem {
