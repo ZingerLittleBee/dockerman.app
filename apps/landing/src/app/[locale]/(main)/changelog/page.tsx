@@ -2,6 +2,7 @@ import { defaultLocale, type Locale, locales } from '@repo/shared/i18n'
 import { getTranslation } from '@repo/shared/i18n/server'
 import { siteConfig } from '@/app/siteConfig'
 import ChangelogPageContent from '@/components/changelog/ChangelogPageContent'
+import { formatReleaseDay, parseChangelogDate } from '@/components/home/cadence'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { getChangelogEntries } from '@/lib/changelog'
 import { stripInlineCode } from '@/lib/inline-code'
@@ -14,7 +15,22 @@ function isLocale(value: string): value is Locale {
 export default async function ChangelogPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: routeLocale } = await params
   const locale = isLocale(routeLocale) ? routeLocale : defaultLocale
-  const [{ t }, entries] = await Promise.all([getTranslation(locale), getChangelogEntries(locale)])
+  const [{ t }, entries, englishEntries] = await Promise.all([
+    getTranslation(locale),
+    getChangelogEntries(locale),
+    getChangelogEntries('en')
+  ])
+  const releaseTime = new Map(
+    englishEntries.map((entry) => [entry.version, parseChangelogDate(entry.date)] as const)
+  )
+  const toc = entries.map((entry) => {
+    const time = releaseTime.get(entry.version)
+    return {
+      day: time == null ? entry.date : formatReleaseDay(time, locale, '2-digit'),
+      id: entry.id,
+      version: entry.version
+    }
+  })
 
   const changelogUrl = `${SITE_URL}/${locale}/changelog`
   const itemListLd = {
@@ -52,6 +68,7 @@ export default async function ChangelogPage({ params }: { params: Promise<{ loca
         }}
         entries={entries}
         locale={locale}
+        toc={toc}
       />
     </>
   )

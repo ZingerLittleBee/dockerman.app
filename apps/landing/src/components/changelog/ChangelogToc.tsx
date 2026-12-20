@@ -2,8 +2,6 @@
 
 import Link from 'next/link'
 import { use, useEffect, useMemo, useRef, useState } from 'react'
-import { parseChangelogDate } from '@/components/home/cadence'
-import type { ChangelogEntryData } from '@/lib/changelog'
 import { ChangelogFilterContext } from './ChangelogFilterContext'
 
 function scrollLinkIntoView(nav: HTMLElement | null, id: string) {
@@ -28,7 +26,13 @@ function scrollLinkIntoView(nav: HTMLElement | null, id: string) {
   }
 }
 
-export function ChangelogToc({ entries }: { entries: ChangelogEntryData[] }) {
+export interface ChangelogTocItem {
+  day: string
+  id: string
+  version: string
+}
+
+export function ChangelogToc({ entries }: { entries: ChangelogTocItem[] }) {
   const filter = use(ChangelogFilterContext)
   const [observedActiveId, setObservedActiveId] = useState(entries[0]?.id ?? '')
   const navRef = useRef<HTMLElement | null>(null)
@@ -85,7 +89,7 @@ export function ChangelogToc({ entries }: { entries: ChangelogEntryData[] }) {
                     ? 'linear-gradient(90deg, color-mix(in srgb, var(--color-dm-accent-2) 8%, transparent), transparent)'
                     : undefined
                 }}
-                title={`v${e.version} · ${formatShortDate(e.date)}`}
+                title={`v${e.version} · ${e.day}`}
               >
                 <span className="min-w-0 flex-1 truncate font-semibold">v{e.version}</span>
                 <span
@@ -94,7 +98,7 @@ export function ChangelogToc({ entries }: { entries: ChangelogEntryData[] }) {
                     color: isActive ? 'var(--color-dm-ink-3)' : 'var(--color-dm-ink-4)'
                   }}
                 >
-                  {formatShortDate(e.date)}
+                  {e.day}
                 </span>
               </Link>
             </li>
@@ -103,15 +107,4 @@ export function ChangelogToc({ entries }: { entries: ChangelogEntryData[] }) {
       </ul>
     </nav>
   )
-}
-
-const shortDate = new Intl.DateTimeFormat('en-US', {
-  month: 'short',
-  day: '2-digit',
-  timeZone: 'UTC'
-})
-
-function formatShortDate(date: string): string {
-  const time = parseChangelogDate(date)
-  return time === null ? date : shortDate.format(time)
 }

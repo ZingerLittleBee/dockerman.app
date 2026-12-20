@@ -21,6 +21,8 @@ const entry: ChangelogEntryData = {
   version: '4.7.0'
 }
 
+const toc = [{ day: '4月02日', id: entry.id, version: entry.version }]
+
 const copy = {
   badge: '更新日志',
   description: '关注产品更新。',
@@ -32,7 +34,7 @@ const copy = {
 describe('ChangelogPageContent', () => {
   test('renders badge, title, description in header', () => {
     const markup = renderToStaticMarkup(
-      <ChangelogPageContent copy={copy} entries={[entry]} locale="zh" />
+      <ChangelogPageContent copy={copy} entries={[entry]} locale="zh" toc={toc} />
     )
     expect(markup).toContain(copy.badge)
     expect(markup).toContain(copy.title)
@@ -41,7 +43,7 @@ describe('ChangelogPageContent', () => {
 
   test('renders entry article id in the timeline', () => {
     const markup = renderToStaticMarkup(
-      <ChangelogPageContent copy={copy} entries={[entry]} locale="zh" />
+      <ChangelogPageContent copy={copy} entries={[entry]} locale="zh" toc={toc} />
     )
     expect(markup).toContain('id="release-v4-7-0"')
   })

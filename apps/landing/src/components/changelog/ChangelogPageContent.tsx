@@ -3,7 +3,7 @@ import type { ChangelogEntryData } from '@/lib/changelog'
 import { ChangelogFilterProvider } from './ChangelogFilterProvider'
 import { ChangelogSearch } from './ChangelogSearch'
 import { ChangelogTimeline } from './ChangelogTimeline'
-import { ChangelogToc } from './ChangelogToc'
+import { ChangelogToc, type ChangelogTocItem } from './ChangelogToc'
 
 interface Props {
   copy: {
@@ -15,9 +15,10 @@ interface Props {
   }
   entries: ChangelogEntryData[]
   locale: Locale
+  toc: ChangelogTocItem[]
 }
 
-export default function ChangelogPageContent({ copy, entries, locale }: Props) {
+export default function ChangelogPageContent({ copy, entries, locale, toc }: Props) {
   return (
     <ChangelogFilterProvider>
       <section className="relative overflow-hidden px-5 pt-12 pb-6 sm:px-8 sm:pt-16 sm:pb-7">
@@ -74,7 +75,7 @@ export default function ChangelogPageContent({ copy, entries, locale }: Props) {
               <div className="mb-[14px] pl-[14px] font-dm-mono text-[11px] text-dm-ink-4 uppercase tracking-[0.08em]">
                 Releases
               </div>
-              <ChangelogToc entries={entries} />
+              <ChangelogToc entries={toc} />
             </aside>
             <ChangelogTimeline entries={entries} locale={locale} />
           </div>

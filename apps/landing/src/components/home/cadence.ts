@@ -113,10 +113,14 @@ export function buildCadence(releases: Release[], locale: Locale): Cadence | nul
 }
 
 /** Short release date for cards, e.g. "Nov 23" or "11月23日". */
-export function formatReleaseDay(time: number, locale: Locale) {
+export function formatReleaseDay(
+  time: number,
+  locale: Locale,
+  day: 'numeric' | '2-digit' = 'numeric'
+) {
   return new Intl.DateTimeFormat(INTL_LOCALE[locale], {
     month: 'short',
-    day: 'numeric',
+    day,
     timeZone: 'UTC'
   }).format(new Date(time))
 }
