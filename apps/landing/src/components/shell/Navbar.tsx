@@ -78,7 +78,7 @@ export function Navbar({
           <BrandMark />
         </Link>
 
-        <div className="hidden items-center gap-1 text-[13px] text-dm-ink-2 md:flex">
+        <div className="hidden items-center gap-1 text-[13px] text-dm-ink-2 lg:flex">
           {LINKS.map((l) => (
             <Link
               className={`dm-focus-ring rounded-md px-3 py-[6px] transition-colors fine-hover:hover:bg-dm-bg-soft fine-hover:hover:text-dm-ink ${
@@ -128,7 +128,7 @@ export function Navbar({
             aria-controls="dm-mobile-menu"
             aria-expanded={menuOpen}
             aria-label={menuOpen ? t('nav.closeMenu') : t('nav.openMenu')}
-            className="dm-focus-ring grid h-9 w-9 cursor-pointer place-items-center rounded-md border border-dm-line bg-dm-bg-elev text-dm-ink-2 transition-[color,background-color,border-color,transform] fine-hover:hover:border-dm-line-strong fine-hover:hover:text-dm-ink active:scale-[0.96] md:hidden"
+            className="dm-focus-ring grid h-9 w-9 cursor-pointer place-items-center rounded-md border border-dm-line bg-dm-bg-elev text-dm-ink-2 transition-[color,background-color,border-color,transform] fine-hover:hover:border-dm-line-strong fine-hover:hover:text-dm-ink active:scale-[0.96] lg:hidden"
             onClick={() =>
               setMenu((current) => ({
                 open: current.pathname === pathname ? !current.open : true,
@@ -155,7 +155,7 @@ export function Navbar({
 
       {/* Mobile menu drawer */}
       <div
-        className={`md:hidden ${menuOpen ? 'pointer-events-auto' : 'pointer-events-none'}`}
+        className={`lg:hidden ${menuOpen ? 'pointer-events-auto' : 'pointer-events-none'}`}
         inert={menuOpen ? undefined : true}
       >
         {/* Backdrop */}
