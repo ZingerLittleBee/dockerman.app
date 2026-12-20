@@ -2,7 +2,7 @@ import { defaultLocale } from '@repo/shared/i18n'
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
+import { Geist_Mono, Instrument_Serif, Inter } from 'next/font/google'
 import Script from 'next/script'
 import './globals.css'
 import AgentationClient from '@/components/AgentationClient'
@@ -25,6 +25,28 @@ const inter = Inter({
     'Arial',
     'sans-serif'
   ]
+})
+
+// Geist_Mono is only used in code blocks and small UI labels (not above-the-fold
+// critical), so skip preload to free up the initial network budget for Inter +
+// Instrument_Serif (both used in the Hero H1).
+const geistMono = Geist_Mono({
+  subsets: ['latin'],
+  variable: '--font-geist-mono',
+  display: 'swap',
+  weight: ['400', '500', '600', '700'],
+  preload: false,
+  fallback: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace']
+})
+
+// Every usage is `<Accent>` italic in headlines — drop the normal style file.
+const instrumentSerif = Instrument_Serif({
+  subsets: ['latin'],
+  variable: '--font-instrument-serif',
+  display: 'swap',
+  weight: '400',
+  style: 'italic',
+  fallback: ['ui-serif', 'Georgia', 'serif']
 })
 
 export const metadata: Metadata = {
@@ -107,7 +129,11 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang={defaultLocale} suppressHydrationWarning>
+    <html
+      className={`${geistMono.variable} ${instrumentSerif.variable}`}
+      lang={defaultLocale}
+      suppressHydrationWarning
+    >
       <head>
         <ThemeScript />
         <LangScript />

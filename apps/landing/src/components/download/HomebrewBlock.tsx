@@ -24,7 +24,7 @@ export async function HomebrewBlock({ locale }: { locale: Locale }) {
                 </div>
                 <div className="text-[11px] text-dm-ink-4">{t('download.homebrew.subtitle')}</div>
               </div>
-              <div className="ml-auto font-[var(--font-dm-mono)] text-[11px] text-dm-ink-4">
+              <div className="ml-auto font-dm-mono text-[11px] text-dm-ink-4">
                 {t('download.homebrew.tag')}
               </div>
             </div>

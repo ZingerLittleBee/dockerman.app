@@ -40,7 +40,7 @@ export async function CtaFinal({ locale }: { locale: Locale }) {
               className={
                 cjk
                   ? 'font-normal text-dm-accent not-italic'
-                  : 'font-[var(--font-dm-display)] font-normal text-dm-accent italic'
+                  : 'font-dm-display font-normal text-dm-accent italic'
               }
             >
               {t('cta.titleAccent')}
@@ -65,7 +65,7 @@ export async function CtaFinal({ locale }: { locale: Locale }) {
               </svg>
               {t('cta.downloadButton')}
               <span
-                className="inline-flex items-center rounded-md px-[10px] py-1 font-[var(--font-dm-mono)] text-[11px]"
+                className="inline-flex items-center rounded-md px-[10px] py-1 font-dm-mono text-[11px]"
                 style={{
                   background: 'rgb(255 255 255 / 0.18)',
                   opacity: 0.9

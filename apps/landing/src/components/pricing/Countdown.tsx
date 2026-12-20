@@ -65,7 +65,7 @@ export function Countdown({ deadlineUtc, locale }: { deadlineUtc: string; locale
     [t('pricing.countdown.sec'), d.seconds]
   ]
   return (
-    <div className="flex gap-[6px] font-[var(--font-dm-mono)] tabular-nums">
+    <div className="flex gap-[6px] font-dm-mono tabular-nums">
       {cells.map(([label, v]) => (
         <div
           className="min-w-[42px] rounded-[7px] px-[2px] py-[6px] text-center"

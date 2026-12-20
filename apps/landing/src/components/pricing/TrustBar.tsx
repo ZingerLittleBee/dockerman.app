@@ -93,8 +93,6 @@ export async function TrustBar({ locale }: { locale: Locale }) {
 
 function Item({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex items-center gap-2 font-[var(--font-dm-mono)] text-[12px] text-dm-ink-3">
-      {children}
-    </div>
+    <div className="flex items-center gap-2 font-dm-mono text-[12px] text-dm-ink-3">{children}</div>
   )
 }

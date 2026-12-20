@@ -2,33 +2,10 @@ import { AnalyticsTracker } from '@repo/shared/components/AnalyticsTracker'
 import { I18nProvider } from '@repo/shared/components/I18nProvider'
 import { type Locale, locales } from '@repo/shared/i18n'
 import { RootProvider } from 'fumadocs-ui/provider/next'
-import { Geist_Mono, Instrument_Serif } from 'next/font/google'
 import { siteConfig } from '@/app/siteConfig'
 import { DocumentLang } from '@/components/shell/DocumentLang'
 import { provider } from '@/lib/i18n/fumadocs-ui'
 import { buildAlternates } from '@/lib/seo'
-
-// Geist_Mono is only used in code blocks and small UI labels (not above-the-fold
-// critical), so skip preload to free up the initial network budget for Inter +
-// Instrument_Serif (both used in the Hero H1).
-const geistMono = Geist_Mono({
-  subsets: ['latin'],
-  variable: '--font-geist-mono',
-  display: 'swap',
-  weight: ['400', '500', '600', '700'],
-  preload: false,
-  fallback: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace']
-})
-
-// Every usage is `<Accent>` italic in headlines — drop the normal style file.
-const instrumentSerif = Instrument_Serif({
-  subsets: ['latin'],
-  variable: '--font-instrument-serif',
-  display: 'swap',
-  weight: '400',
-  style: 'italic',
-  fallback: ['ui-serif', 'Georgia', 'serif']
-})
 
 const OPEN_GRAPH_LOCALES: Record<Locale, string> = {
   en: 'en_US',
@@ -95,10 +72,8 @@ export default async function LocaleLayout({
     >
       <I18nProvider>
         <DocumentLang locale={locale} />
-        <div className={`${geistMono.variable} ${instrumentSerif.variable} contents`}>
-          <AnalyticsTracker />
-          {children}
-        </div>
+        <AnalyticsTracker />
+        {children}
       </I18nProvider>
     </RootProvider>
   )

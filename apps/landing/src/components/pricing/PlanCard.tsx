@@ -110,7 +110,7 @@ export function PlanCard(p: PlanCardProps) {
     >
       {ribbon ? (
         <span
-          className="absolute top-[18px] right-[18px] rounded-full px-[10px] py-1 font-[var(--font-dm-mono)] font-bold text-[10.5px] text-white uppercase tracking-[0.04em]"
+          className="absolute top-[18px] right-[18px] rounded-full px-[10px] py-1 font-dm-mono font-bold text-[10.5px] text-white uppercase tracking-[0.04em]"
           style={{
             background: 'var(--color-dm-accent)',
             boxShadow:
@@ -121,7 +121,7 @@ export function PlanCard(p: PlanCardProps) {
         </span>
       ) : null}
 
-      <div className="font-[var(--font-dm-mono)] font-semibold text-[11px] text-dm-ink-3 uppercase tracking-[0.1em]">
+      <div className="font-dm-mono font-semibold text-[11px] text-dm-ink-3 uppercase tracking-[0.1em]">
         {label}
       </div>
       <div className="mt-[10px] font-bold text-[26px] tracking-[-0.025em]">
@@ -132,7 +132,7 @@ export function PlanCard(p: PlanCardProps) {
               className={
                 cjk
                   ? 'font-normal text-dm-ink-3 not-italic'
-                  : 'font-[var(--font-dm-display)] font-normal text-dm-ink-3 italic'
+                  : 'font-dm-display font-normal text-dm-ink-3 italic'
               }
             >
               {name.accent}
@@ -155,13 +155,13 @@ export function PlanCard(p: PlanCardProps) {
         </div>
         {strikePrice ? (
           <div
-            className="font-[var(--font-dm-mono)] text-[16px] text-dm-ink-4 line-through"
+            className="font-dm-mono text-[16px] text-dm-ink-4 line-through"
             style={{ textDecorationThickness: '1.5px' }}
           >
             {strikePrice}
           </div>
         ) : null}
-        <div className="ml-auto font-[var(--font-dm-mono)] text-[12px] text-dm-ink-3 tracking-[0.02em]">
+        <div className="ml-auto font-dm-mono text-[12px] text-dm-ink-3 tracking-[0.02em]">
           {freq}
         </div>
       </div>
@@ -245,9 +245,7 @@ export function PlanCard(p: PlanCardProps) {
       )}
 
       {ctaNote ? (
-        <div className="mt-3 text-center font-[var(--font-dm-mono)] text-[11.5px] text-dm-ink-4">
-          {ctaNote}
-        </div>
+        <div className="mt-3 text-center font-dm-mono text-[11.5px] text-dm-ink-4">{ctaNote}</div>
       ) : null}
     </article>
   )

@@ -86,7 +86,7 @@ export default async function DownloadPage({ params }: { params: Promise<{ local
         <div className="mx-auto max-w-[1140px]">
           <div className="mb-8 max-w-[680px]">
             <div
-              className="font-[var(--font-dm-mono)] text-[12px] tracking-[0.04em]"
+              className="font-dm-mono text-[12px] tracking-[0.04em]"
               style={{ color: 'var(--color-dm-accent-2)' }}
             >
               <span className="text-dm-ink-4">{'// '}</span>
@@ -94,14 +94,14 @@ export default async function DownloadPage({ params }: { params: Promise<{ local
             </div>
             <h2 className="mx-0 mt-[10px] mb-3 font-bold text-[clamp(28px,3.6vw,40px)] text-dm-ink leading-[1.05] tracking-[-0.03em]">
               {t('download.platforms.titleLead')}{' '}
-              <em className="font-[var(--font-dm-display)] font-normal text-dm-ink-2 italic">
+              <em className="font-dm-display font-normal text-dm-ink-2 italic">
                 {t('download.platforms.titleAccent')}
               </em>{' '}
               {t('download.platforms.titleTrail')}
             </h2>
             <p className="m-0 text-[15.5px] text-dm-ink-3 leading-[1.55]">
               {t('download.platforms.descriptionPre')}
-              <code className="rounded bg-dm-bg-soft px-[5px] py-[1px] font-[var(--font-dm-mono)] text-[14px]">
+              <code className="rounded bg-dm-bg-soft px-[5px] py-[1px] font-dm-mono text-[14px]">
                 main
               </code>
               {t('download.platforms.descriptionMid')}

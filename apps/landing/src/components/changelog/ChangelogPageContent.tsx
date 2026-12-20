@@ -22,7 +22,7 @@ export default function ChangelogPageContent({ copy, entries, locale }: Props) {
     <ChangelogFilterProvider>
       <section className="relative overflow-hidden px-5 pt-12 pb-6 sm:px-8 sm:pt-16 sm:pb-7">
         <div className="mx-auto max-w-[1280px]">
-          <span className="inline-flex items-center gap-2 rounded-full border border-dm-line-strong bg-dm-bg-elev px-[11px] py-[5px] font-[var(--font-dm-mono)] text-[11.5px] text-dm-ink-2 tracking-[0.02em]">
+          <span className="inline-flex items-center gap-2 rounded-full border border-dm-line-strong bg-dm-bg-elev px-[11px] py-[5px] font-dm-mono text-[11.5px] text-dm-ink-2 tracking-[0.02em]">
             <span
               className="h-[6px] w-[6px] rounded-full"
               style={{
@@ -47,7 +47,7 @@ export default function ChangelogPageContent({ copy, entries, locale }: Props) {
               placeholder={copy.searchPlaceholder}
             />
             <a
-              className="ml-auto inline-flex items-center gap-[6px] rounded-[8px] border border-dm-line bg-dm-bg-elev px-[10px] py-2 font-[var(--font-dm-mono)] text-[12px] text-dm-ink-3 no-underline hover:border-[var(--color-dm-warn)] hover:text-[var(--color-dm-warn)]"
+              className="ml-auto inline-flex items-center gap-[6px] rounded-[8px] border border-dm-line bg-dm-bg-elev px-[10px] py-2 font-dm-mono text-[12px] text-dm-ink-3 no-underline hover:border-[var(--color-dm-warn)] hover:text-[var(--color-dm-warn)]"
               href={`/api/changelog/rss?locale=${locale}`}
             >
               <svg
@@ -71,7 +71,7 @@ export default function ChangelogPageContent({ copy, entries, locale }: Props) {
         <div className="mx-auto max-w-[1280px]">
           <div className="grid gap-6 pt-8 md:grid-cols-[240px_minmax(0,1fr)] md:gap-[80px]">
             <aside className="hidden md:block">
-              <div className="mb-[14px] pl-[14px] font-[var(--font-dm-mono)] text-[11px] text-dm-ink-4 uppercase tracking-[0.08em]">
+              <div className="mb-[14px] pl-[14px] font-dm-mono text-[11px] text-dm-ink-4 uppercase tracking-[0.08em]">
                 Releases
               </div>
               <ChangelogToc entries={entries} />
@@ -92,7 +92,7 @@ function TitleWithAccent({ title }: { title: string }) {
   return (
     <>
       {head}{' '}
-      <em className="font-[var(--font-dm-display)] font-normal text-dm-accent italic tracking-[-0.02em]">
+      <em className="font-dm-display font-normal text-dm-accent italic tracking-[-0.02em]">
         {tail}
       </em>
     </>

@@ -257,7 +257,7 @@ export function SnapshotShowcase({
             className="sticky top-[84px] hidden max-h-[calc(100vh-110px)] flex-col gap-[2px] overflow-y-auto pr-[10px] [scrollbar-color:var(--color-dm-line-strong)_transparent] [scrollbar-width:thin] md:flex"
             ref={railRef}
           >
-            <div className="px-3 pb-[10px] font-[var(--font-dm-mono)] font-semibold text-[10.5px] text-dm-ink-4 uppercase tracking-[0.1em]">
+            <div className="px-3 pb-[10px] font-dm-mono font-semibold text-[10.5px] text-dm-ink-4 uppercase tracking-[0.1em]">
               {strings.allModules}
             </div>
             {modules.map((m, i) => (
@@ -388,7 +388,7 @@ function RailItem({
       </span>
       <span className="font-medium tracking-[-0.005em]">{label}</span>
       <span
-        className={`min-w-[22px] text-right font-[var(--font-dm-mono)] font-semibold text-[10.5px] ${
+        className={`min-w-[22px] text-right font-dm-mono font-semibold text-[10.5px] ${
           active ? 'text-dm-accent' : 'text-dm-ink-4'
         }`}
         style={active ? { color: 'var(--color-dm-accent)' } : undefined}
@@ -425,13 +425,13 @@ function ViewerTopbar({
         background: 'color-mix(in srgb, var(--color-dm-bg-soft) 60%, var(--color-dm-bg-elev))'
       }}
     >
-      <div className="flex items-center gap-2 font-[var(--font-dm-mono)] text-[11.5px] text-dm-ink-3">
+      <div className="flex items-center gap-2 font-dm-mono text-[11.5px] text-dm-ink-3">
         <span>Dockerman</span>
         <span className="text-dm-ink-4">/</span>
         <span className="font-semibold text-dm-ink">{label}</span>
       </div>
       <div className="ml-auto flex items-center gap-2">
-        <span className="rounded-[5px] border border-dm-line bg-dm-bg-soft px-[10px] py-1 font-[var(--font-dm-mono)] text-[11px] text-dm-ink-3">
+        <span className="rounded-[5px] border border-dm-line bg-dm-bg-soft px-[10px] py-1 font-dm-mono text-[11px] text-dm-ink-3">
           <span className="font-semibold text-dm-ink">{pager}</span> / {total}
         </span>
         <TopbarBtn ariaLabel={strings.prev} onClick={onPrev}>
@@ -573,7 +573,7 @@ function Slide({
   return (
     <div
       aria-hidden={!active}
-      className="absolute inset-0 flex flex-col items-center justify-center gap-[18px] p-10 text-center font-[var(--font-dm-mono)] text-[13px] text-dm-ink-4"
+      className="absolute inset-0 flex flex-col items-center justify-center gap-[18px] p-10 text-center text-[13px] text-dm-ink-4"
       style={{
         ...style,
         backgroundImage:
@@ -595,10 +595,10 @@ function Slide({
         </svg>
       </div>
       <div>
-        <div className="font-[var(--font-sans)] font-semibold text-[15px] text-dm-ink-2 tracking-[-0.01em]">
+        <div className="font-semibold text-[15px] text-dm-ink-2 tracking-[-0.01em]">
           {alt}
         </div>
-        <div className="mx-auto mt-1 max-w-[36ch] text-dm-ink-4 leading-[1.5]">{missing}</div>
+        <div className="mx-auto mt-1 max-w-[36ch] font-dm-mono text-dm-ink-4 leading-[1.5]">{missing}</div>
       </div>
     </div>
   )
@@ -624,13 +624,13 @@ function CaptionStrip({
         <h3 className="m-0 font-bold text-[22px] text-dm-ink tracking-[-0.022em]">
           {label} —{' '}
           <em
-            className="font-[var(--font-dm-display)] font-normal italic"
+            className="font-dm-display font-normal italic"
             style={{ color: 'var(--color-dm-accent)' }}
           >
             {em}
           </em>
         </h3>
-        <p className="m-0 mt-1 max-w-[70ch] text-[14px] text-dm-ink-3 leading-[1.55] [&_code]:rounded [&_code]:bg-dm-bg-soft [&_code]:px-[5px] [&_code]:py-[1px] [&_code]:font-[var(--font-dm-mono)] [&_code]:text-[13px]">
+        <p className="m-0 mt-1 max-w-[70ch] text-[14px] text-dm-ink-3 leading-[1.55] [&_code]:rounded [&_code]:bg-dm-bg-soft [&_code]:px-[5px] [&_code]:py-[1px] [&_code]:font-dm-mono [&_code]:text-[13px]">
           <InlineCodeDescription desc={desc} />
         </p>
       </div>
@@ -742,12 +742,12 @@ function Lightbox({
           className="flex h-[50vh] w-[70vw] flex-col items-center justify-center gap-4 rounded-[10px] bg-dm-bg-soft p-10 text-center text-dm-ink-2"
           onClick={(e) => e.stopPropagation()}
         >
-          <div className="font-[var(--font-sans)] font-semibold text-[18px]">{m.label}</div>
+          <div className="font-semibold text-[18px]">{m.label}</div>
           <div className="text-dm-ink-4">{screenshotMissingShort}</div>
         </div>
       )}
       <div
-        className="absolute bottom-6 left-1/2 -translate-x-1/2 rounded-full px-4 py-2 font-[var(--font-dm-mono)] text-[13px] text-white backdrop-blur-[10px]"
+        className="absolute bottom-6 left-1/2 -translate-x-1/2 rounded-full px-4 py-2 font-dm-mono text-[13px] text-white backdrop-blur-[10px]"
         style={{ background: 'rgb(0 0 0 / 0.5)' }}
       >
         {n} · {m.label}

@@ -76,7 +76,7 @@ export function ChangelogToc({ entries }: { entries: ChangelogEntryData[] }) {
           return (
             <li key={e.id}>
               <Link
-                className="-ml-px flex min-w-0 items-center gap-[10px] border-l px-[14px] py-2 font-[var(--font-dm-mono)] text-[13px] no-underline transition-colors"
+                className="-ml-px flex min-w-0 items-center gap-[10px] border-l px-[14px] py-2 font-dm-mono text-[13px] no-underline transition-colors"
                 href={`#${e.id}`}
                 style={{
                   color: isActive ? 'var(--color-dm-ink)' : 'var(--color-dm-ink-3)',

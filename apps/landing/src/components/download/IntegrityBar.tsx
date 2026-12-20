@@ -33,7 +33,7 @@ export async function IntegrityBar({ locale }: { locale: Locale }) {
             <strong className="font-semibold text-dm-ink">{t('download.integrity.lead')}</strong>
             {t('download.integrity.body')}
           </div>
-          <div className="flex gap-[14px] font-[var(--font-dm-mono)] text-[12px]">
+          <div className="flex gap-[14px] font-dm-mono text-[12px]">
             <IntegrityLink href={latest.releaseUrl}>
               {t('download.integrity.releasePage')}
             </IntegrityLink>

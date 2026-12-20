@@ -72,6 +72,12 @@ because you like green.
 | `--font-dm-mono`  | Geist Mono → JetBrains Mono → ui-monospace            |
 | `--font-dm-display` | Instrument Serif (italic only)                      |
 
+Apply them with the `font-dm-mono` and `font-dm-display` utilities. An
+arbitrary `font-[var(--font-dm-mono)]` compiles to `font-weight`, not
+`font-family`. The next/font variables these tokens read sit on `<html>`
+in `app/layout.tsx`, so the tokens also resolve in plain CSS as
+`var(--font-dm-mono)`.
+
 **Display italic is the accent voice.** The site has two kinds of
 headline emphasis:
 
@@ -131,7 +137,7 @@ critical to comprehension, gate it via `.dm-animated`.
 >
   Download Dockerman
   <span
-    className="rounded-md px-[10px] py-1 font-[var(--font-dm-mono)] text-[11px]"
+    className="rounded-md px-[10px] py-1 font-dm-mono text-[11px]"
     style={{ background: 'rgb(255 255 255 / 0.18)', opacity: 0.9 }}
   >
     macOS · Win · Linux
@@ -174,7 +180,7 @@ solid pill. See `FeaturesGrid.tsx:72-85` for the `accent` / `accent-2` /
 
 ```tsx
 <div
-  className="font-[var(--font-dm-mono)] text-[12px] tracking-[0.04em]"
+  className="font-dm-mono text-[12px] tracking-[0.04em]"
   style={{ color: 'var(--color-dm-accent)' }}
 >
   <span className="text-dm-ink-4">// </span>features
@@ -193,7 +199,7 @@ Mono, 11–12px, `dm-ink-3`, separated by `•` or small rounded dots
 ### 2.6 The keycap / code chip
 
 ```tsx
-<span className="rounded border border-dm-line bg-dm-bg-soft px-[6px] py-[2px] font-[var(--font-dm-mono)] text-[10.5px] text-dm-ink-3">
+<span className="rounded border border-dm-line bg-dm-bg-soft px-[6px] py-[2px] font-dm-mono text-[10.5px] text-dm-ink-3">
   ⌘ K
 </span>
 ```

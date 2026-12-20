@@ -21,7 +21,7 @@ export function SectionHeading({
 }) {
   return (
     <div className={cx('max-w-[640px]', className)}>
-      <div className="font-[var(--font-dm-mono)] text-[12px] text-dm-accent tracking-[0.04em]">
+      <div className="font-dm-mono text-[12px] text-dm-accent tracking-[0.04em]">
         <span aria-hidden="true" className="text-dm-ink-4 before:content-['//_']" />
         {kicker}
       </div>
@@ -38,7 +38,7 @@ export function SectionHeading({
           className={
             cjk
               ? 'font-normal text-dm-ink-3 not-italic'
-              : 'font-[var(--font-dm-display)] font-normal text-dm-ink-3 italic'
+              : 'font-dm-display font-normal text-dm-ink-3 italic'
           }
         >
           {accent}

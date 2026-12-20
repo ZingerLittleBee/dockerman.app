@@ -77,7 +77,7 @@ export function PlatformCard({
             </div>
             {featured ? (
               <span
-                className="ml-auto inline-flex max-w-full shrink-0 items-center justify-center whitespace-nowrap rounded-full px-2.5 py-[3px] text-center font-[var(--font-dm-mono)] font-semibold text-[10.5px] normal-case leading-none tracking-normal"
+                className="ml-auto inline-flex max-w-full shrink-0 items-center justify-center whitespace-nowrap rounded-full px-2.5 py-[3px] text-center font-dm-mono font-semibold text-[10.5px] normal-case leading-none tracking-normal"
                 style={{
                   background: 'color-mix(in srgb, var(--color-dm-accent-2) 14%, transparent)',
                   color: 'var(--color-dm-accent-2)'
@@ -87,9 +87,7 @@ export function PlatformCard({
               </span>
             ) : null}
           </div>
-          <div className="mt-[2px] font-[var(--font-dm-mono)] text-[11.5px] text-dm-ink-4">
-            {minSpec}
-          </div>
+          <div className="mt-[2px] font-dm-mono text-[11.5px] text-dm-ink-4">{minSpec}</div>
         </div>
       </div>
 
@@ -123,12 +121,12 @@ export function PlatformCard({
                 {labelSub ? (
                   <div className="mt-[1px] text-[12px] text-dm-ink-3">{labelSub}</div>
                 ) : null}
-                <div className="mt-[2px] truncate font-[var(--font-dm-mono)] text-[11px] text-dm-ink-4">
+                <div className="mt-[2px] truncate font-dm-mono text-[11px] text-dm-ink-4">
                   {a.filename}
                   {vLabel ? ` · ${vLabel}` : ''}
                 </div>
               </div>
-              <span className="flex-shrink-0 whitespace-nowrap rounded bg-dm-bg-soft px-[7px] py-[3px] font-[var(--font-dm-mono)] text-[11px] text-dm-ink-3">
+              <span className="flex-shrink-0 whitespace-nowrap rounded bg-dm-bg-soft px-[7px] py-[3px] font-dm-mono text-[11px] text-dm-ink-3">
                 {a.size}
               </span>
             </a>
@@ -137,7 +135,7 @@ export function PlatformCard({
       </div>
 
       {footLinks && footLinks.length > 0 ? (
-        <div className="mt-auto flex gap-[14px] pt-[6px] font-[var(--font-dm-mono)] text-[11.5px] text-dm-ink-4">
+        <div className="mt-auto flex gap-[14px] pt-[6px] font-dm-mono text-[11.5px] text-dm-ink-4">
           {footLinks.map((l) => (
             <a
               className="border-b border-dashed text-dm-ink-3 no-underline hover:text-dm-ink"

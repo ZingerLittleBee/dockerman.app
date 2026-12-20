@@ -83,13 +83,13 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
                 <div className="font-semibold text-[13px] text-dm-ink">
                   {t('pricing.countdown.endsLead')}{' '}
                   <span
-                    className="ml-2 inline-block rounded px-[7px] py-[2px] font-[var(--font-dm-mono)] font-bold text-[10px] tracking-[0.04em]"
+                    className="ml-2 inline-block rounded px-[7px] py-[2px] font-dm-mono font-bold text-[10px] tracking-[0.04em]"
                     style={{ background: 'var(--color-dm-warn)', color: '#000' }}
                   >
                     {t('pricing.countdown.endsDate')}
                   </span>
                 </div>
-                <div className="mt-[3px] font-[var(--font-dm-mono)] text-[12px] text-dm-ink-3">
+                <div className="mt-[3px] font-dm-mono text-[12px] text-dm-ink-3">
                   {t('pricing.countdown.afterNote', {
                     solo: plans.solo.priceRegular,
                     devices: plans.team.devices,
@@ -277,7 +277,7 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
                 className={
                   l === 'zh' || l === 'ja'
                     ? 'font-normal text-dm-accent not-italic'
-                    : 'font-[var(--font-dm-display)] font-normal text-dm-accent italic'
+                    : 'font-dm-display font-normal text-dm-accent italic'
                 }
               >
                 {t('pricing.finalCta.titleAccent')}

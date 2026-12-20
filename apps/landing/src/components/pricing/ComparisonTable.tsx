@@ -121,11 +121,11 @@ function Cell({ v, t }: { v: RowValue; t: TFn }) {
     )
   }
   if (typeof v === 'string') {
-    return <span className="font-[var(--font-dm-mono)] text-[12px] text-dm-ink-2">{v}</span>
+    return <span className="font-dm-mono text-[12px] text-dm-ink-2">{v}</span>
   }
   return (
     <span
-      className="font-[var(--font-dm-mono)] text-[12px]"
+      className="font-dm-mono text-[12px]"
       style={{ color: v.accent ? 'var(--color-dm-accent-2)' : 'var(--color-dm-ink-2)' }}
     >
       {v.text}
@@ -141,7 +141,7 @@ export async function ComparisonTable({ locale }: { locale: Locale }) {
       <div className="mx-auto max-w-[1140px]">
         <div className="mb-9 max-w-[680px]">
           <div
-            className="font-[var(--font-dm-mono)] text-[12px] tracking-[0.04em]"
+            className="font-dm-mono text-[12px] tracking-[0.04em]"
             style={{ color: 'var(--color-dm-accent-2)' }}
           >
             <span aria-hidden="true" className="text-dm-ink-4 before:content-['//_']" />
@@ -160,7 +160,7 @@ export async function ComparisonTable({ locale }: { locale: Locale }) {
               className={
                 locale === 'zh' || locale === 'ja'
                   ? 'font-normal text-dm-ink-2 not-italic'
-                  : 'font-[var(--font-dm-display)] font-normal text-dm-ink-2 italic'
+                  : 'font-dm-display font-normal text-dm-ink-2 italic'
               }
             >
               {t('pricing.compare.titleAccent')}
@@ -173,7 +173,7 @@ export async function ComparisonTable({ locale }: { locale: Locale }) {
 
         <div className="overflow-hidden rounded-[14px] border border-dm-line bg-dm-bg-elev text-[13.5px]">
           <div
-            className="grid items-center gap-1 border-dm-line border-b bg-dm-bg-soft px-3 py-[14px] font-[var(--font-dm-mono)] font-semibold text-[11px] text-dm-ink-3 uppercase tracking-[0.06em] sm:gap-0 sm:px-[22px] sm:text-[11.5px]"
+            className="grid items-center gap-1 border-dm-line border-b bg-dm-bg-soft px-3 py-[14px] font-dm-mono font-semibold text-[11px] text-dm-ink-3 uppercase tracking-[0.06em] sm:gap-0 sm:px-[22px] sm:text-[11.5px]"
             style={{ gridTemplateColumns: COMPARISON_GRID_COLUMNS }}
           >
             <div className="text-left">{t('pricing.compare.columns.feature')}</div>
@@ -187,7 +187,7 @@ export async function ComparisonTable({ locale }: { locale: Locale }) {
           {groups.map((group) => (
             <div key={group.key}>
               <div
-                className="grid items-center border-dm-line border-b bg-dm-bg px-3 py-[12px] font-[var(--font-dm-mono)] font-semibold text-[11.5px] text-dm-ink-2 uppercase tracking-[0.08em] sm:px-[22px] sm:py-[14px] sm:text-[12px]"
+                className="grid items-center border-dm-line border-b bg-dm-bg px-3 py-[12px] font-dm-mono font-semibold text-[11.5px] text-dm-ink-2 uppercase tracking-[0.08em] sm:px-[22px] sm:py-[14px] sm:text-[12px]"
                 style={{ gridTemplateColumns: COMPARISON_GRID_COLUMNS }}
               >
                 <div className="text-left">{t(`pricing.compare.groups.${group.key}`)}</div>
@@ -206,7 +206,7 @@ export async function ComparisonTable({ locale }: { locale: Locale }) {
                       {t(`pricing.compare.rows.${r.key}.label`)}
                     </div>
                     {r.hasDesc ? (
-                      <div className="mt-[2px] hidden font-[var(--font-dm-mono)] text-[11.5px] text-dm-ink-4 sm:block">
+                      <div className="mt-[2px] hidden font-dm-mono text-[11.5px] text-dm-ink-4 sm:block">
                         {t(`pricing.compare.rows.${r.key}.desc`)}
                       </div>
                     ) : null}

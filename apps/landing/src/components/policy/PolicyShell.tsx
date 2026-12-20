@@ -25,7 +25,7 @@ export function PolicyHero({
       />
       <div className="mx-auto max-w-[820px]">
         <div
-          className="font-[var(--font-dm-mono)] text-[12px] tracking-[0.04em]"
+          className="font-dm-mono text-[12px] tracking-[0.04em]"
           style={{ color: 'var(--color-dm-accent)' }}
         >
           <span aria-hidden="true" className="text-dm-ink-4 before:content-['//_']" />
@@ -34,14 +34,14 @@ export function PolicyHero({
 
         <h1 className="mt-3 font-bold text-[clamp(40px,6vw,68px)] text-dm-ink leading-[1.02] tracking-[-0.035em]">
           {titleLead}{' '}
-          <em className="font-[var(--font-dm-display)] font-normal text-dm-accent italic tracking-[-0.02em]">
+          <em className="font-dm-display font-normal text-dm-accent italic tracking-[-0.02em]">
             {titleAccent}
           </em>
         </h1>
 
         <p className="mt-5 max-w-[58ch] text-[16px] text-dm-ink-3 leading-[1.6]">{description}</p>
 
-        <div className="mt-6 flex flex-wrap items-center gap-3 font-[var(--font-dm-mono)] text-[11.5px] text-dm-ink-3">
+        <div className="mt-6 flex flex-wrap items-center gap-3 font-dm-mono text-[11.5px] text-dm-ink-3">
           <span className="rounded border border-dm-line bg-dm-bg-soft px-[7px] py-[3px] text-dm-ink-2">
             updated {lastUpdated}
           </span>
@@ -68,7 +68,7 @@ export function PolicySection({
   return (
     <article className="rounded-[14px] border border-dm-line bg-dm-bg-elev p-5 sm:p-7">
       <div className="flex items-center gap-3">
-        <span className="rounded-[6px] border border-dm-line bg-dm-bg-soft px-[8px] py-[3px] font-[var(--font-dm-mono)] text-[11px] text-dm-ink-3 tracking-[0.04em]">
+        <span className="rounded-[6px] border border-dm-line bg-dm-bg-soft px-[8px] py-[3px] font-dm-mono text-[11px] text-dm-ink-3 tracking-[0.04em]">
           {idx}
         </span>
         <h2 className="font-semibold text-[19px] text-dm-ink tracking-[-0.015em]">{title}</h2>
@@ -118,7 +118,7 @@ export function PolicyContact({ intro }: { intro: string }) {
     >
       <p className="text-[14px] text-dm-ink-2 leading-[1.6]">{intro}</p>
       <a
-        className="mt-2 inline-flex items-center gap-2 font-[var(--font-dm-mono)] text-[13px] text-dm-accent hover:opacity-80"
+        className="mt-2 inline-flex items-center gap-2 font-dm-mono text-[13px] text-dm-accent hover:opacity-80"
         href="mailto:support@dockerman.app"
       >
         <span aria-hidden className="text-dm-ink-4">

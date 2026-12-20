@@ -17,14 +17,14 @@ export async function SnapshotHero({ locale }: { locale: Locale }) {
         }}
       />
       <div className="mx-auto max-w-[1320px]">
-        <span className="inline-flex items-center gap-[10px] rounded-full border border-dm-line-strong bg-dm-bg-elev py-[5px] pr-[11px] pl-[11px] font-[var(--font-dm-mono)] text-[11.5px] text-dm-ink-2 tracking-[0.02em]">
+        <span className="inline-flex items-center gap-[10px] rounded-full border border-dm-line-strong bg-dm-bg-elev py-[5px] pr-[11px] pl-[11px] font-dm-mono text-[11.5px] text-dm-ink-2 tracking-[0.02em]">
           <span className="px-[5px] font-bold text-dm-accent">{count}</span>
           <span>{t('snapshot.hero.kickerLabel')}</span>
         </span>
 
         <h1 className="mt-[18px] max-w-[16ch] font-bold text-[clamp(44px,6.2vw,84px)] text-dm-ink leading-[0.98] tracking-[-0.04em]">
           {t('snapshot.hero.titleLead')}{' '}
-          <em className="font-[var(--font-dm-display)] font-normal text-dm-accent italic tracking-[-0.02em]">
+          <em className="font-dm-display font-normal text-dm-accent italic tracking-[-0.02em]">
             {t('snapshot.hero.titleAccent')}
           </em>
         </h1>
@@ -37,14 +37,14 @@ export async function SnapshotHero({ locale }: { locale: Locale }) {
           {t('snapshot.hero.descriptionPost')}
         </p>
 
-        <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 rounded-[12px] border border-dm-line bg-dm-bg-elev px-4 py-4 font-[var(--font-dm-mono)] text-[12px] text-dm-ink-3 sm:gap-7 sm:px-[22px] sm:py-[18px]">
+        <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 rounded-[12px] border border-dm-line bg-dm-bg-elev px-4 py-4 text-[12px] text-dm-ink-3 sm:gap-7 sm:px-[22px] sm:py-[18px]">
           <MetaField label={t('snapshot.hero.metaModules')} value={String(count)} />
           <MetaSep />
           <MetaField label={t('snapshot.hero.metaBuild')} value={`v${siteConfig.latestVersion}`} />
           <MetaSep />
           <MetaField label={t('snapshot.hero.metaCaptured')} value="2400 × 1600" />
           <div className="ml-auto flex items-center gap-[10px]">
-            <span className="text-[10.5px] text-dm-ink-4 uppercase tracking-[0.08em]">
+            <span className="font-dm-mono text-[10.5px] text-dm-ink-4 uppercase tracking-[0.08em]">
               {t('snapshot.hero.shortcutLabel')}
             </span>
             <Key>↑</Key>
@@ -60,8 +60,10 @@ export async function SnapshotHero({ locale }: { locale: Locale }) {
 function MetaField({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex items-center gap-[10px]">
-      <span className="text-[10.5px] text-dm-ink-4 uppercase tracking-[0.08em]">{label}</span>
-      <strong className="font-[var(--font-sans)] font-semibold text-[16px] text-dm-ink tracking-[-0.01em]">
+      <span className="font-dm-mono text-[10.5px] text-dm-ink-4 uppercase tracking-[0.08em]">
+        {label}
+      </span>
+      <strong className="font-semibold text-[16px] text-dm-ink tracking-[-0.01em]">
         {value}
       </strong>
     </div>
@@ -74,7 +76,7 @@ function MetaSep() {
 
 function Key({ children }: { children: React.ReactNode }) {
   return (
-    <span className="rounded-[5px] border border-dm-line bg-dm-bg-soft px-[7px] py-[3px] font-[var(--font-dm-mono)] text-[11px] text-dm-ink-2">
+    <span className="rounded-[5px] border border-dm-line bg-dm-bg-soft px-[7px] py-[3px] font-dm-mono text-[11px] text-dm-ink-2">
       {children}
     </span>
   )

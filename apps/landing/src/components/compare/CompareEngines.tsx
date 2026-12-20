@@ -68,7 +68,7 @@ export async function CompareEngines({ locale }: { locale: Locale }) {
                 <span className="flex flex-wrap justify-center gap-1">
                   {tile.tags.map((tag) => (
                     <span
-                      className="rounded-[5px] bg-dm-bg-soft px-1.5 py-0.5 font-[var(--font-dm-mono)] text-[10.5px] text-dm-ink-3"
+                      className="rounded-[5px] bg-dm-bg-soft px-1.5 py-0.5 font-dm-mono text-[10.5px] text-dm-ink-3"
                       key={tag}
                     >
                       {tag}
@@ -79,7 +79,7 @@ export async function CompareEngines({ locale }: { locale: Locale }) {
             ))}
           </ul>
 
-          <p className="mt-8 mb-0 flex flex-wrap justify-center gap-x-6 gap-y-2 font-[var(--font-dm-mono)] text-[13px]">
+          <p className="mt-8 mb-0 flex flex-wrap justify-center gap-x-6 gap-y-2 font-dm-mono text-[13px]">
             <Link
               className="text-dm-ink-3 hover:text-dm-ink"
               href={`/${locale}/docs/platform/windows`}

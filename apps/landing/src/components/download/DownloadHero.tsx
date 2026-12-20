@@ -18,7 +18,7 @@ export async function DownloadHero({ locale }: { locale: Locale }) {
         }}
       />
       <div className="mx-auto max-w-[1140px]">
-        <span className="inline-flex items-center gap-[10px] rounded-full border border-dm-line-strong bg-dm-bg-elev py-[5px] pr-[10px] pl-[6px] font-[var(--font-dm-mono)] text-[12px] text-dm-ink-2">
+        <span className="inline-flex items-center gap-[10px] rounded-full border border-dm-line-strong bg-dm-bg-elev py-[5px] pr-[10px] pl-[6px] font-dm-mono text-[12px] text-dm-ink-2">
           <span
             className="dm-animated h-[6px] w-[6px] rounded-full"
             style={{
@@ -41,7 +41,7 @@ export async function DownloadHero({ locale }: { locale: Locale }) {
         >
           {t('download.hero.titleLead')}
           {locale === 'zh' || locale === 'ja' ? <br /> : ' '}
-          <em className="font-[var(--font-dm-display)] font-normal text-dm-accent italic tracking-[-0.02em]">
+          <em className="font-dm-display font-normal text-dm-accent italic tracking-[-0.02em]">
             {t('download.hero.titleAccent')}
           </em>
         </h1>
@@ -67,7 +67,7 @@ export async function DownloadHero({ locale }: { locale: Locale }) {
           <ReleaseMetaCell
             label={t('download.hero.meta.version')}
             value={
-              <span className="font-[var(--font-dm-mono)] font-medium text-[14px] text-dm-ink-2">
+              <span className="font-dm-mono font-medium text-[14px] text-dm-ink-2">
                 v{latest.version}
               </span>
             }
@@ -98,7 +98,7 @@ function ReleaseMetaCell({
     <div
       className={`p-[18px_22px] ${last ? '' : 'border-dm-line border-b md:border-r md:border-b-0'}`}
     >
-      <div className="font-[var(--font-dm-mono)] text-[11px] text-dm-ink-4 uppercase tracking-[0.05em]">
+      <div className="font-dm-mono text-[11px] text-dm-ink-4 uppercase tracking-[0.05em]">
         {label}
       </div>
       <div className="mt-1 font-semibold text-[16px] text-dm-ink tabular-nums tracking-[-0.01em]">

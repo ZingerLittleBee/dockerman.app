@@ -138,7 +138,7 @@ export async function CompareTable({ locale, vars }: { locale: Locale; vars: Com
               <tbody className="max-sm:block" key={group.key}>
                 <tr className="max-sm:block">
                   <th
-                    className="border-dm-line border-y bg-dm-bg-soft px-3 py-2.5 font-[var(--font-dm-mono)] font-medium text-[11px] text-dm-ink-4 uppercase tracking-[0.08em] max-sm:block sm:px-6"
+                    className="border-dm-line border-y bg-dm-bg-soft px-3 py-2.5 font-dm-mono font-medium text-[11px] text-dm-ink-4 uppercase tracking-[0.08em] max-sm:block sm:px-6"
                     colSpan={3}
                     scope="colgroup"
                   >

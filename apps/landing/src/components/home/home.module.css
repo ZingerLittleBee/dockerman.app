@@ -429,6 +429,7 @@
 }
 .cmd {
   all: unset;
+  font-family: var(--font-dm-mono);
   cursor: pointer;
   display: inline-flex;
   align-items: center;

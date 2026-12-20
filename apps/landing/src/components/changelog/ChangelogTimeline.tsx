@@ -51,7 +51,7 @@ function ReleaseArticle({
       data-changelog-entry={entry.id}
       id={entry.id}
     >
-      <div className="mb-5 flex flex-wrap items-center gap-3 font-[var(--font-dm-mono)] text-[12px]">
+      <div className="mb-5 flex flex-wrap items-center gap-3 font-dm-mono text-[12px]">
         <VersionPill highlighted={isLatest} major={major} version={entry.version} />
         <span className="text-dm-ink-3">{entry.date}</span>
         {isLatest ? (
@@ -150,7 +150,7 @@ function TitleMaybeAccent({ title }: { title: string }) {
     return (
       <>
         {head}{' '}
-        <em className="font-[var(--font-dm-display)] font-normal text-dm-ink-2 italic tracking-[-0.01em]">
+        <em className="font-dm-display font-normal text-dm-ink-2 italic tracking-[-0.01em]">
           {tail}
         </em>
       </>

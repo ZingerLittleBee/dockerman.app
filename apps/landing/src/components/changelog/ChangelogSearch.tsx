@@ -42,7 +42,7 @@ export function ChangelogSearch({
   }, [])
 
   return (
-    <label className="flex min-w-[280px] max-w-[480px] flex-1 items-center gap-[10px] rounded-[10px] border border-dm-line-strong bg-dm-bg-elev px-[14px] py-[9px] font-[var(--font-dm-mono)] text-[13px] text-dm-ink-2 focus-within:border-[var(--color-dm-accent-2)] focus-within:shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-dm-accent-2)_18%,transparent)]">
+    <label className="flex min-w-[280px] max-w-[480px] flex-1 items-center gap-[10px] rounded-[10px] border border-dm-line-strong bg-dm-bg-elev px-[14px] py-[9px] font-dm-mono text-[13px] text-dm-ink-2 focus-within:border-[var(--color-dm-accent-2)] focus-within:shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-dm-accent-2)_18%,transparent)]">
       <svg
         aria-hidden="true"
         fill="none"
@@ -58,13 +58,13 @@ export function ChangelogSearch({
       </svg>
       <input
         aria-label={ariaLabel}
-        className="flex-1 border-0 bg-transparent font-[var(--font-dm-mono)] text-[13px] text-dm-ink outline-none placeholder:text-dm-ink-4"
+        className="flex-1 border-0 bg-transparent font-dm-mono text-[13px] text-dm-ink outline-none placeholder:text-dm-ink-4"
         id={CHANGELOG_SEARCH_INPUT_ID}
         onChange={(e) => filter?.setVisibleIds(applyChangelogFilter(e.currentTarget.value))}
         placeholder={placeholder}
         type="search"
       />
-      <span className="rounded border border-dm-line bg-dm-bg-soft px-[6px] py-[2px] font-[var(--font-dm-mono)] text-[10.5px] text-dm-ink-3">
+      <span className="rounded border border-dm-line bg-dm-bg-soft px-[6px] py-[2px] font-dm-mono text-[10.5px] text-dm-ink-3">
         ⌘ K
       </span>
     </label>

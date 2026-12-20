@@ -27,7 +27,7 @@ export async function CompareCta({ locale, vars }: { locale: Locale; vars: Compa
         />
         <div className="relative grid gap-12 px-6 py-12 sm:px-12 sm:py-16 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-center lg:gap-16">
           <div>
-            <div className="font-[var(--font-dm-mono)] text-[12px] text-dm-accent tracking-[0.04em]">
+            <div className="font-dm-mono text-[12px] text-dm-accent tracking-[0.04em]">
               <span aria-hidden="true" className="text-dm-ink-4 before:content-['//_']" />
               {t('compare.close.kicker')}
             </div>
@@ -43,7 +43,7 @@ export async function CompareCta({ locale, vars }: { locale: Locale; vars: Compa
                 className={
                   cjk
                     ? 'font-normal text-dm-ink-3 not-italic'
-                    : 'font-[var(--font-dm-display)] font-normal text-dm-ink-3 italic tracking-[-0.02em]'
+                    : 'font-dm-display font-normal text-dm-ink-3 italic tracking-[-0.02em]'
                 }
               >
                 {t('compare.close.titleAccent')}
@@ -78,7 +78,7 @@ export async function CompareCta({ locale, vars }: { locale: Locale; vars: Compa
           <ol className="relative m-0 flex list-none flex-col gap-7 p-0 before:absolute before:top-5 before:bottom-5 before:left-5 before:w-px before:bg-gradient-to-b before:from-dm-accent before:via-dm-line-strong before:to-dm-line">
             {STEP_KEYS.map((key, i) => (
               <li className="relative flex items-start gap-5" key={key}>
-                <span className="grid size-10 shrink-0 place-items-center rounded-full border border-dm-line-strong bg-dm-bg-elev font-[var(--font-dm-mono)] font-medium text-[13px] text-dm-accent">
+                <span className="grid size-10 shrink-0 place-items-center rounded-full border border-dm-line-strong bg-dm-bg-elev font-dm-mono font-medium text-[13px] text-dm-accent">
                   {`0${i + 1}`}
                 </span>
                 <div className="min-w-0 pt-1.5">

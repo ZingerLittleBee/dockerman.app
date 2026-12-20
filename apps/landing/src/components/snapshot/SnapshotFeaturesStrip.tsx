@@ -26,13 +26,13 @@ export async function SnapshotFeaturesStrip({ locale }: { locale: Locale }) {
   return (
     <section className="border-dm-line border-t px-5 pt-12 pb-10 sm:px-8 sm:pt-16">
       <div className="mx-auto max-w-[1320px]">
-        <div className="mb-4 flex items-center gap-[14px] font-[var(--font-dm-mono)] font-semibold text-[11px] text-dm-ink-4 uppercase tracking-[0.1em]">
+        <div className="mb-4 flex items-center gap-[14px] font-dm-mono font-semibold text-[11px] text-dm-ink-4 uppercase tracking-[0.1em]">
           {t('snapshot.featuresStrip.kicker')}
           <span aria-hidden="true" className="h-px max-w-[300px] flex-1 bg-dm-line" />
         </div>
         <h2 className="m-0 mb-10 max-w-[22ch] font-bold text-[clamp(28px,3.2vw,40px)] text-dm-ink leading-[1.08] tracking-[-0.028em]">
           {t('snapshot.featuresStrip.titleLead')}{' '}
-          <em className="font-[var(--font-dm-display)] font-normal text-dm-ink-2 italic">
+          <em className="font-dm-display font-normal text-dm-ink-2 italic">
             {t('snapshot.featuresStrip.titleAccent')}
           </em>
         </h2>
@@ -70,7 +70,7 @@ export async function SnapshotFeaturesStrip({ locale }: { locale: Locale }) {
                   )}
                 </svg>
               </div>
-              <div className="mb-[6px] font-[var(--font-dm-mono)] font-semibold text-[10.5px] text-dm-ink-4 tracking-[0.08em]">
+              <div className="mb-[6px] font-dm-mono font-semibold text-[10.5px] text-dm-ink-4 tracking-[0.08em]">
                 {f.num}
               </div>
               <h4 className="m-0 mb-2 font-bold text-[16.5px] text-dm-ink tracking-[-0.015em]">

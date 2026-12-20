@@ -93,7 +93,7 @@ export async function Footer({ locale }: { locale: Locale }) {
               {t('footer.links.github')}
             </a>
             <a
-              className="dm-focus-ring rounded-sm font-[var(--font-dm-mono)] text-[12.5px] fine-hover:hover:text-dm-ink"
+              className="dm-focus-ring rounded-sm font-dm-mono text-[12.5px] fine-hover:hover:text-dm-ink"
               href="mailto:support@dockerman.app"
             >
               support@dockerman.app
@@ -124,7 +124,7 @@ export async function Footer({ locale }: { locale: Locale }) {
         </div>
 
         {/* Foot note: copyright + tagline */}
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-dm-line border-t pt-5 font-[var(--font-dm-mono)] text-[12px] text-dm-ink-3">
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-dm-line border-t pt-5 font-dm-mono text-[12px] text-dm-ink-3">
           <span>© {copyrightYear} Dockerman</span>
           <span>{t('footer.note')}</span>
         </div>

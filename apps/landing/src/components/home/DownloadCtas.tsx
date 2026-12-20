@@ -68,7 +68,7 @@ export function DownloadCtas({ locale, labels }: { locale: Locale; labels: Downl
       </Link>
       <button
         aria-label={`${labels.copyAria}: ${downloadsConfig.homebrewCommand}`}
-        className={`${s.cmd} ${s.mono}`}
+        className={s.cmd}
         onClick={copy}
         type="button"
       >
