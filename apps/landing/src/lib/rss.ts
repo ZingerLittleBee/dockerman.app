@@ -1,4 +1,5 @@
 import type { ChangelogEntryData } from './changelog'
+import { splitInlineCode } from './inline-code'
 
 export function escapeXml(value: string): string {
   return value
@@ -14,17 +15,25 @@ export function wrapCdata(value: string): string {
   return `<![CDATA[${value.replace(/]]>/g, ']]]]><![CDATA[>')}]]>`
 }
 
+function inlineHtml(value: string): string {
+  return splitInlineCode(value)
+    .map((segment) =>
+      segment.code ? `<code>${escapeXml(segment.text)}</code>` : escapeXml(segment.text)
+    )
+    .join('')
+}
+
 export function entryToHtml(entry: ChangelogEntryData): string {
   const parts: string[] = []
   if (entry.summary) {
-    parts.push(`<p>${escapeXml(entry.summary)}</p>`)
+    parts.push(`<p>${inlineHtml(entry.summary)}</p>`)
   }
   for (const section of entry.sections) {
     parts.push(`<h3>${escapeXml(section.title)}</h3>`)
     parts.push('<ul>')
     for (const item of section.items) {
-      const label = item.label ? `<strong>${escapeXml(item.label)}</strong> ` : ''
-      const body = escapeXml(item.description ?? item.content)
+      const label = item.label ? `<strong>${inlineHtml(item.label)}</strong> ` : ''
+      const body = inlineHtml(item.description ?? item.content)
       parts.push(`<li>${label}${body}</li>`)
     }
     parts.push('</ul>')

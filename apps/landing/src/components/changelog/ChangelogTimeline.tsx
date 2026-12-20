@@ -1,5 +1,7 @@
 import type { Locale } from '@repo/shared/i18n'
+import { Fragment } from 'react'
 import type { ChangelogBlock, ChangelogEntryData, ChangelogSection } from '@/lib/changelog'
+import { splitInlineCode } from '@/lib/inline-code'
 import { ChangelogCallout } from './ChangelogCallout'
 import { ChangelogFigure } from './ChangelogFigure'
 
@@ -65,7 +67,9 @@ function ReleaseArticle({
         <TitleMaybeAccent title={entry.title} />
       </h2>
       {entry.summary ? (
-        <p className="mb-6 max-w-[70ch] text-[16px] text-dm-ink-2">{entry.summary}</p>
+        <p className="mb-6 max-w-[70ch] text-[16px] text-dm-ink-2">
+          <InlineText text={entry.summary} />
+        </p>
       ) : null}
 
       {/* Blocks (Callouts + Figures) render first, in source order. */}
@@ -175,6 +179,21 @@ function Blocks({ blocks, locale }: { blocks: ChangelogBlock[]; locale: Locale }
   )
 }
 
+function InlineText({ text }: { text: string }) {
+  return splitInlineCode(text).map((segment) =>
+    segment.code ? (
+      <code
+        className="box-decoration-clone break-words rounded border border-dm-line bg-dm-bg-soft px-[5px] py-[1px] text-[0.88em] text-dm-ink"
+        key={segment.start}
+      >
+        {segment.text}
+      </code>
+    ) : (
+      <Fragment key={segment.start}>{segment.text}</Fragment>
+    )
+  )
+}
+
 function SectionBlock({ section }: { section: ChangelogSection }) {
   return (
     <section>
@@ -199,8 +218,14 @@ function SectionBlock({ section }: { section: ChangelogSection }) {
               ·
             </span>
             {item.icon && <span className="mr-1">{item.icon}</span>}
-            {item.label && <strong className="text-dm-ink">{item.label}: </strong>}
-            <span>{item.description ?? (item.label ? '' : item.content)}</span>
+            {item.label && (
+              <strong className="text-dm-ink">
+                <InlineText text={item.label} />:{' '}
+              </strong>
+            )}
+            <span>
+              <InlineText text={item.description ?? (item.label ? '' : item.content)} />
+            </span>
           </li>
         ))}
       </ul>

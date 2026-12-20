@@ -4,6 +4,7 @@ import { siteConfig } from '@/app/siteConfig'
 import ChangelogPageContent from '@/components/changelog/ChangelogPageContent'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { getChangelogEntries } from '@/lib/changelog'
+import { stripInlineCode } from '@/lib/inline-code'
 import { SITE_URL } from '@/lib/seo'
 
 function isLocale(value: string): value is Locale {
@@ -32,7 +33,7 @@ export default async function ChangelogPage({ params }: { params: Promise<{ loca
         operatingSystem: 'macOS, Windows, Linux',
         softwareVersion: entry.version,
         datePublished: entry.date,
-        releaseNotes: entry.summary,
+        releaseNotes: stripInlineCode(entry.summary),
         url: `${changelogUrl}#${entry.id}`
       }
     }))
