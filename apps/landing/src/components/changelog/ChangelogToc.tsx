@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { use, useEffect, useMemo, useRef, useState } from 'react'
+import { parseChangelogDate } from '@/components/home/cadence'
 import type { ChangelogEntryData } from '@/lib/changelog'
 import { ChangelogFilterContext } from './ChangelogFilterContext'
 
@@ -104,26 +105,13 @@ export function ChangelogToc({ entries }: { entries: ChangelogEntryData[] }) {
   )
 }
 
-function formatShortDate(iso: string): string {
-  try {
-    const d = new Date(iso)
-    if (Number.isNaN(d.getTime())) return iso
-    const months = [
-      'Jan',
-      'Feb',
-      'Mar',
-      'Apr',
-      'May',
-      'Jun',
-      'Jul',
-      'Aug',
-      'Sep',
-      'Oct',
-      'Nov',
-      'Dec'
-    ]
-    return `${months[d.getUTCMonth()]} ${String(d.getUTCDate()).padStart(2, '0')}`
-  } catch {
-    return iso
-  }
+const shortDate = new Intl.DateTimeFormat('en-US', {
+  month: 'short',
+  day: '2-digit',
+  timeZone: 'UTC'
+})
+
+function formatShortDate(date: string): string {
+  const time = parseChangelogDate(date)
+  return time === null ? date : shortDate.format(time)
 }
