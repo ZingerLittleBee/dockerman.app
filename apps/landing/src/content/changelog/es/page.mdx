@@ -1,3 +1,25 @@
+<ChangelogEntry version="v6.4.2" date="20 de diciembre de 2026">
+## Runtime de Sandbox en Linux, hosts remotos y correcciones de Firecracker
+
+Los paquetes de Linux incluyen ahora el runtime de Sandbox, así que `dockerman sandbox create` funciona desde el primer momento en hosts Linux con KVM; los hosts de Sandbox remotos se configuran sin pasos manuales y se mantienen sincronizados, y se corrigen la terminal, la red, las instantáneas y la recuperación ante fallos de los sandboxes con Firecracker.
+
+### 🐛 Correcciones
+
+- 🧪 <Bold>Agent Sandbox en Linux:</Bold> Incluye `dockerman-sandboxd` y el agente invitado en los paquetes deb, rpm y AppImage, inicia automáticamente el daemon local de Sandbox y descarga en el primer uso las versiones fijadas de Firecracker y del kernel invitado verificando su SHA-256, de modo que `dockerman sandbox create` ya no falla por falta de `sandboxd.sock` en hosts Linux con KVM.
+- 🗑️ <Bold>Limpieza de sandboxes fallidos:</Bold> Destruye los sandboxes que nunca llegaron a iniciarse aunque el backend de Sandbox no esté disponible, mantiene `create` y `start` en ejecución en el daemon cuando el cliente se desconecta para que los registros ya no se queden en `creating`, y hace que la CLI espere tanto como la app en un primer `create` lento.
+- 🌐 <Bold>Salida de red de Sandbox en Firecracker:</Bold> Mantiene operativas las redes `public-only` y `allowlist` cuando el host vuelve a conectarse al invitado (instantánea en caliente, pausa y reanudación, o reinicio del daemon de Sandbox) en lugar de rechazar todas las consultas DNS y conexiones.
+- 🖥️ <Bold>Terminal, puertos e imágenes mínimas en Firecracker:</Bold> Monta `devpts` y activa la interfaz de loopback dentro del invitado para que funcionen `dockerman sandbox shell`, la pestaña Terminal, los servicios en `localhost` y el reenvío de puertos, y crea los puntos de montaje que faltan en imágenes como `busybox` para que su sistema de archivos raíz sea escribible en lugar de quedar en solo lectura sin aviso.
+- 📸 <Bold>Instantáneas y forks de Sandbox en Firecracker:</Bold> Mantiene operativos exec, archivos, terminales y reenvíos de puertos en el sandbox de origen tras `snapshot create` o un `fork` en vivo, e informa como error un exec cuya conexión con el invitado se corta, en lugar de devolver el código 0 sin salida.
+- ♻️ <Bold>Runtime de Sandbox tras actualizar la app en Linux:</Bold> Reinicia el daemon local de Sandbox cuando la app incluye uno más reciente sin detener los sandboxes en ejecución, reconstruye los discos de imagen en caché cuando cambia el agente invitado y elimina los que ya no usa ningún sandbox, impide un segundo daemon de Sandbox sobre el mismo directorio de datos y conserva el registro del daemon entre reinicios.
+- 🔑 <Bold>Secretos de Sandbox y HTTPS:</Bold> Deja pasar el tráfico HTTPS y el resto del tráfico no HTTP hacia un host con secretos asociados en lugar de bloquearlo hasta que el cliente agota el tiempo de espera, y sigue inyectando secretos en cada petición de una conexión HTTP en texto plano reutilizada. Los secretos se siguen inyectando solo en peticiones HTTP en texto plano.
+- 🛰️ <Bold>Hosts de Sandbox remotos:</Bold> `dockerman sandbox host init` funciona sin pasos manuales: sube el agente invitado, usa el daemon de Sandbox que corresponde a la app, descarga las versiones fijadas de Firecracker y del kernel invitado verificando su SHA-256, crea directorios privados sea cual sea el `umask` remoto, sustituye un daemon de una configuración anterior sin detener sus sandboxes e informa de por qué no arrancó el daemon en lugar de agotar el tiempo de espera más tarde. Acepta la etiqueta del host allí donde se espera un ID de host y pide ejecutar de nuevo `sandbox host init` cuando el runtime remoto procede de otra versión de la app.
+- 🔁 <Bold>Estado de los Sandbox remotos:</Bold> Sigue lo que el host remoto hace por su cuenta: un sandbox que el host detuvo o eliminó (por inactividad, fin de la retención o un microVM caído) se muestra como detenido o eliminado en lugar de en ejecución, y los sandboxes que siguen en marcha vuelven por sí solos cuando `dockerman sandbox host init` actualiza el host.
+- 🧊 <Bold>Arranques en caliente y forks en Firecracker:</Bold> Inicia un sandbox desde la instantánea en caliente de una imagen aunque se haya destruido el sandbox que la generó, elimina la instantánea temporal de un `fork` en vivo y borra el directorio de un sandbox destruido.
+- 💥 <Bold>Sandboxes caídos:</Bold> Muestra como detenido, con el motivo, un sandbox cuyo proceso de microVM terminó de forma inesperada en lugar de mostrarlo en ejecución, para poder iniciarlo de nuevo, tanto en macOS como en Linux.
+- 🧭 <Bold>Pestaña Red y nombres de host del Sandbox:</Bold> Evita que un comando de proceso largo ensanche toda la página del sandbox, muestra de inmediato como detenido un proceso parado desde la app y muestra la etiqueta del host en lugar de su ID en la lista, el resumen y la cabecera del sandbox.
+
+</ChangelogEntry>
+
 <ChangelogEntry version="v6.4.1" date="23 de noviembre de 2026">
 ## Guía de conexión para agentes IA, icono Liquid Glass y mejoras de fiabilidad
 

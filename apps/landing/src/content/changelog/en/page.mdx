@@ -1,3 +1,25 @@
+<ChangelogEntry version="v6.4.2" date="Dec 20, 2026">
+## Linux Sandbox Runtime, Remote Hosts & Firecracker Fixes
+
+Ships the sandbox runtime in the Linux packages so `dockerman sandbox create` works out of the box on Linux KVM hosts, lets remote sandbox hosts set themselves up and stay in sync, and fixes terminals, networking, snapshots, and crash recovery for Firecracker sandboxes.
+
+### 🐛 Bug Fixes
+
+- 🧪 <Bold>Agent Sandbox on Linux:</Bold> Ship `dockerman-sandboxd` and the guest agent in the deb, rpm, and AppImage packages, start the local sandbox daemon automatically, and download the pinned Firecracker and guest kernel on first use with SHA-256 verification, so `dockerman sandbox create` no longer fails with a missing `sandboxd.sock` on Linux KVM hosts.
+- 🗑️ <Bold>Failed Sandbox cleanup:</Bold> Destroy sandboxes that never started even when the sandbox backend is unavailable, keep `create` and `start` running in the daemon after the client disconnects so records no longer get stuck in `creating`, and let the CLI wait as long as the app does for a slow first `create`.
+- 🌐 <Bold>Sandbox egress on Firecracker:</Bold> Keep `public-only` and `allowlist` networking working after the host reconnects to the guest (warm snapshot, pause and resume, or a sandbox daemon restart) instead of refusing every DNS query and connection.
+- 🖥️ <Bold>Sandbox terminal, ports, and minimal images on Firecracker:</Bold> Mount `devpts` and bring the loopback interface up inside the guest so `dockerman sandbox shell`, the Terminal tab, `localhost` services, and port forwarding work, and create the mount points that images such as `busybox` lack so their root filesystem is writable instead of silently read-only.
+- 📸 <Bold>Sandbox snapshots and forks on Firecracker:</Bold> Keep exec, files, terminals, and port forwards working on the source sandbox after `snapshot create` or a live `fork`, and report an exec whose guest connection drops as an error instead of exit code 0 with no output.
+- ♻️ <Bold>Sandbox runtime after an app update on Linux:</Bold> Restart the local sandbox daemon when the app ships a newer one while running sandboxes keep running, rebuild cached image disks when the guest agent changes and remove the ones no sandbox uses any more, refuse a second sandbox daemon on the same data directory, and keep the daemon log across restarts.
+- 🔑 <Bold>Sandbox secrets and HTTPS:</Bold> Let HTTPS and other non-HTTP traffic to a secret-bound host pass through instead of stalling until the client times out, and keep injecting secrets into every request of a reused plain HTTP connection. Secrets are still only injected into plain HTTP requests.
+- 🛰️ <Bold>Remote Sandbox hosts:</Bold> Make `dockerman sandbox host init` work without manual steps: upload the guest agent, use the sandbox daemon that matches the app, download the pinned Firecracker and guest kernel with SHA-256 verification, create private directories whatever the remote `umask` is, replace a sandbox daemon left from an earlier setup without stopping its sandboxes, and report why the daemon did not start instead of timing out later. Accept the host label wherever a host ID is expected, and ask for `sandbox host init` again when the remote runtime comes from another app version.
+- 🔁 <Bold>Remote Sandbox state:</Bold> Follow what a remote host does on its own: show a sandbox the host stopped or removed (idle timeout, retention, or a crashed microVM) as stopped or removed instead of running, and bring sandboxes that are still running back by themselves after `dockerman sandbox host init` updates the host.
+- 🧊 <Bold>Sandbox warm starts and forks on Firecracker:</Bold> Start a sandbox from the warm snapshot of an image after the sandbox that produced it was destroyed, remove the temporary snapshot of a live `fork`, and remove a destroyed sandbox's directory.
+- 💥 <Bold>Crashed Sandboxes:</Bold> Show a sandbox whose microVM process exited unexpectedly as stopped with the reason instead of running, so it can be started again, on both macOS and Linux.
+- 🧭 <Bold>Sandbox Network tab and host names:</Bold> Keep a long process command from widening the whole sandbox page, show a process stopped from the app as stopped right away, and show the host label instead of its ID in the sandbox list, overview, and header.
+
+</ChangelogEntry>
+
 <ChangelogEntry version="v6.4.1" date="Nov 23, 2026">
 ## AI Agent Sandbox Onboarding, Liquid Glass Icon & Reliability Fixes
 

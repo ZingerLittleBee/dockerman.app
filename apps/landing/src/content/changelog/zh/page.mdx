@@ -1,3 +1,25 @@
+<ChangelogEntry version="v6.4.2" date="2026 年 12 月 20 日">
+## Linux 沙箱运行时、远程主机与 Firecracker 修复
+
+Linux 安装包现已自带沙箱运行时，`dockerman sandbox create` 在 Linux KVM 主机上开箱即用；远程沙箱主机无需手动步骤即可完成初始化，状态也会自动同步；同时修复 Firecracker 沙箱的终端、网络、快照与崩溃恢复问题。
+
+### 🐛 修复
+
+- 🧪 <Bold>Linux 上的 Agent 沙箱:</Bold> deb、rpm 与 AppImage 安装包现已内置 `dockerman-sandboxd` 与 Guest Agent，会自动启动本地沙箱守护进程，并在首次使用时下载固定版本的 Firecracker 与 Guest 内核并校验 SHA-256，Linux KVM 主机上执行 `dockerman sandbox create` 不再因缺少 `sandboxd.sock` 而失败。
+- 🗑️ <Bold>启动失败的沙箱清理:</Bold> 沙箱后端不可用时也能销毁从未成功启动的沙箱；客户端断开后守护进程仍会完成 `create` 与 `start`，记录不再卡在 `creating`；首次 `create` 较慢时，CLI 的等待时长与应用一致。
+- 🌐 <Bold>Firecracker 沙箱出站网络:</Bold> 宿主机重新连接 Guest 后（热快照、暂停与恢复，或沙箱守护进程重启），`public-only` 与 `allowlist` 网络保持可用，不再拒绝所有 DNS 查询与连接。
+- 🖥️ <Bold>Firecracker 沙箱终端、端口与精简镜像:</Bold> 在 Guest 内挂载 `devpts` 并启用回环网卡，`dockerman sandbox shell`、终端标签页、`localhost` 服务与端口转发均可正常使用；为 `busybox` 等缺少挂载点的镜像创建挂载点，根文件系统可写，不再悄悄变为只读。
+- 📸 <Bold>Firecracker 沙箱快照与派生:</Bold> 执行 `snapshot create` 或在线 `fork` 后，源沙箱的 exec、文件、终端与端口转发保持可用；Guest 连接中断的 exec 会报错，而不是返回退出码 0 且没有任何输出。
+- ♻️ <Bold>Linux 应用更新后的沙箱运行时:</Bold> 应用附带新版沙箱守护进程时自动重启守护进程，运行中的沙箱不受影响；Guest Agent 变化时重建缓存的镜像磁盘，并清理不再使用的磁盘；拒绝在同一数据目录上启动第二个沙箱守护进程；守护进程日志在重启后保留。
+- 🔑 <Bold>沙箱密钥与 HTTPS:</Bold> 发往绑定了密钥的主机的 HTTPS 及其他非 HTTP 流量会直接放行，不再一直卡到客户端超时；复用的明文 HTTP 连接中，每个请求都会注入密钥。密钥仍只注入明文 HTTP 请求。
+- 🛰️ <Bold>远程沙箱主机:</Bold> `dockerman sandbox host init` 无需手动步骤：自动上传 Guest Agent，使用与应用版本匹配的沙箱守护进程，下载固定版本的 Firecracker 与 Guest 内核并校验 SHA-256，无论远程 `umask` 如何都创建私有目录，替换旧配置留下的守护进程而不停止其中的沙箱，并直接说明守护进程未能启动的原因，而不是稍后才超时。所有需要主机 ID 的地方都可以使用主机标签；远程运行时来自其他应用版本时，会提示重新执行 `sandbox host init`。
+- 🔁 <Bold>远程沙箱状态同步:</Bold> 跟随远程主机自行做出的变更：主机因空闲超时、保留期到期或 microVM 崩溃而停止或删除的沙箱，会显示为已停止或已删除，不再显示运行中；`dockerman sandbox host init` 更新主机后，仍在运行的沙箱会自动恢复。
+- 🧊 <Bold>Firecracker 沙箱热启动与派生:</Bold> 生成热快照的沙箱被销毁后，仍可从该镜像的热快照启动沙箱；删除在线 `fork` 产生的临时快照，并删除已销毁沙箱的目录。
+- 💥 <Bold>崩溃的沙箱:</Bold> microVM 进程意外退出的沙箱会显示为已停止并附带原因，不再显示运行中，可以直接重新启动，macOS 与 Linux 均适用。
+- 🧭 <Bold>沙箱网络标签页与主机名称:</Bold> 过长的进程命令不再撑宽整个沙箱页面；在应用中停止的进程会立即显示为已停止；沙箱列表、概览与页头显示主机标签，而不是主机 ID。
+
+</ChangelogEntry>
+
 <ChangelogEntry version="v6.4.1" date="2026 年 11 月 23 日">
 ## AI Agent 沙箱接入引导、液态玻璃图标与稳定性修复
 
