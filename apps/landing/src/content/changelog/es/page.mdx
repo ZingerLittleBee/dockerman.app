@@ -1,3 +1,24 @@
+<ChangelogEntry version="v6.4.3" date="21 de diciembre de 2026">
+## Selector de host de Sandbox, sandboxes en AppImage y correcciones del rpm en Fedora
+
+Permite elegir de una lista el host de un nuevo sandbox y mantiene al día el estado de los sandboxes sin actualizar a mano; además corrige los sandboxes en el AppImage, el rpm en Fedora 45 y la página de inicio para quienes también usan Kubernetes.
+
+### 🔧 Mejoras
+
+- 🎯 <Bold>Host de destino del Sandbox:</Bold> Elige el host de un nuevo sandbox de una lista con Localhost y los hosts de Sandbox remotos ya configurados en lugar de escribir su ID, con el host predeterminado ya seleccionado. `dockerman sandbox host list` muestra la misma lista.
+- 🔄 <Bold>Estado de los Sandbox al día:</Bold> Actualiza en segundo plano la lista de sandboxes y la página del sandbox abierto, de modo que un sandbox que se detiene por sí solo (un microVM caído o el tiempo de inactividad agotado en un host remoto) aparece como detenido sin actualizar a mano.
+
+### 🐛 Correcciones
+
+- 🐧 <Bold>Agent Sandbox en el AppImage:</Bold> Compila el agente invitado como un ejecutable estático que el empaquetado del AppImage deja intacto, de modo que crear un sandbox desde el AppImage ya no falla siempre.
+- 📦 <Bold>rpm en Fedora 45 y posteriores:</Bold> Declara como dependencia las bibliotecas de OpenSSL 3 para que `dnf` las instale junto con el paquete, lo que corrige que la app, la CLI y los daemons no arrancaran por falta de `libssl.so.3` en versiones que incluyen OpenSSL 4 por defecto.
+- 🧹 <Bold>Desinstalación en Linux:</Bold> Elimina los directorios de instalación vacíos al desinstalar el paquete deb o rpm.
+- ☸️ <Bold>Página de inicio:</Bold> Permanece en las páginas de Docker al iniciar si la app se usó por última vez en modo Docker, en lugar de saltar a la última página de Kubernetes.
+- 📐 <Bold>Diálogo de creación de Sandbox:</Bold> Mantiene la misma altura del diálogo mientras se crea el sandbox e indica de antemano que crear un sandbox descarga primero su imagen OCI.
+- 🗑️ <Bold>Hosts remotos eliminados:</Bold> Borra los ajustes de un host de Sandbox remoto al eliminar su host, desde la app o desde la CLI, para que un host eliminado ya no siga como destino predeterminado de los sandboxes. Los ajustes que dejaron hosts eliminados anteriormente se borran al actualizar.
+
+</ChangelogEntry>
+
 <ChangelogEntry version="v6.4.2" date="20 de diciembre de 2026">
 ## Runtime de Sandbox en Linux, hosts remotos y correcciones de Firecracker
 

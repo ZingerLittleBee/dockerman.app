@@ -1,3 +1,24 @@
+<ChangelogEntry version="v6.4.3" date="Dec 21, 2026">
+## Sandbox Host Picker, AppImage Sandboxes & Fedora rpm Fixes
+
+Picks the host for a new sandbox from a list, keeps sandbox state current without a manual refresh, and fixes sandboxes in the AppImage, the rpm on Fedora 45, and the startup page for people who also use Kubernetes.
+
+### 🔧 Improvements
+
+- 🎯 <Bold>Sandbox target host:</Bold> Pick the host for a new sandbox from a list of Localhost and the onboarded remote Sandbox Hosts instead of typing its ID, with the default host already selected. `dockerman sandbox host list` prints the same list.
+- 🔄 <Bold>Sandbox state refresh:</Bold> Refresh the sandbox list and the open sandbox page in the background, so a sandbox that stops on its own (a crashed microVM, or an idle timeout on a remote host) shows as stopped without a manual refresh.
+
+### 🐛 Bug Fixes
+
+- 🐧 <Bold>Agent Sandbox in the AppImage:</Bold> Build the guest agent as a static executable that AppImage packaging leaves untouched, so creating a sandbox from the AppImage no longer fails every time.
+- 📦 <Bold>rpm on Fedora 45 and newer:</Bold> Require the OpenSSL 3 libraries so `dnf` installs them with the package, fixing the app, CLI, and daemons failing to start with a missing `libssl.so.3` on releases that ship OpenSSL 4 by default.
+- 🧹 <Bold>Linux uninstall:</Bold> Remove the empty install directories when the deb or rpm package is uninstalled.
+- ☸️ <Bold>Startup page:</Bold> Stay on the Docker pages at startup when the app was last used in Docker mode, instead of jumping to the last Kubernetes page.
+- 📐 <Bold>Sandbox Create dialog:</Bold> Keep the dialog the same height while the sandbox is being created, and say up front that creating a sandbox pulls its OCI image first.
+- 🗑️ <Bold>Deleted remote hosts:</Bold> Clear a remote Sandbox Host's settings when its host is deleted, from the app or the CLI, so a deleted host no longer stays the default sandbox target. Settings left by hosts deleted earlier are cleared on upgrade.
+
+</ChangelogEntry>
+
 <ChangelogEntry version="v6.4.2" date="Dec 20, 2026">
 ## Linux Sandbox Runtime, Remote Hosts & Firecracker Fixes
 

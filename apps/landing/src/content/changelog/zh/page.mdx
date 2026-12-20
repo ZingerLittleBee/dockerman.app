@@ -1,3 +1,24 @@
+<ChangelogEntry version="v6.4.3" date="2026 年 12 月 21 日">
+## 沙箱目标主机选择、AppImage 沙箱与 Fedora rpm 修复
+
+新建沙箱时可从列表中选择目标主机，沙箱状态无需手动刷新即可保持最新；同时修复 AppImage 中的沙箱、Fedora 45 上的 rpm，以及同时使用 Kubernetes 时的启动页面问题。
+
+### 🔧 改进
+
+- 🎯 <Bold>沙箱目标主机:</Bold> 新建沙箱时从 Localhost 与已接入的远程沙箱主机列表中选择目标主机，无需手动输入主机 ID，默认主机已预先选中。`dockerman sandbox host list` 会输出同样的列表。
+- 🔄 <Bold>沙箱状态刷新:</Bold> 沙箱列表与当前打开的沙箱页面会在后台自动刷新，自行停止的沙箱（microVM 崩溃，或远程主机上的空闲超时）无需手动刷新即会显示为已停止。
+
+### 🐛 修复
+
+- 🐧 <Bold>AppImage 中的 Agent 沙箱:</Bold> Guest Agent 改为构建成 AppImage 打包流程不会改动的静态可执行文件，从 AppImage 创建沙箱不再每次都失败。
+- 📦 <Bold>Fedora 45 及更新版本上的 rpm:</Bold> rpm 现在声明依赖 OpenSSL 3 库，`dnf` 会随安装包一起安装，修复在默认附带 OpenSSL 4 的发行版上，应用、CLI 与守护进程因缺少 `libssl.so.3` 而无法启动的问题。
+- 🧹 <Bold>Linux 卸载:</Bold> 卸载 deb 或 rpm 安装包时会删除留下的空安装目录。
+- ☸️ <Bold>启动页面:</Bold> 上次在 Docker 模式下使用应用时，启动后停留在 Docker 页面，不再跳转到上次打开的 Kubernetes 页面。
+- 📐 <Bold>创建沙箱对话框:</Bold> 创建沙箱过程中对话框高度保持不变，并提前说明创建沙箱会先拉取 OCI 镜像。
+- 🗑️ <Bold>已删除的远程主机:</Bold> 无论从应用还是 CLI 删除主机，都会同时清除该远程沙箱主机的设置，已删除的主机不再保留为默认沙箱目标。此前删除的主机遗留的设置会在升级时清除。
+
+</ChangelogEntry>
+
 <ChangelogEntry version="v6.4.2" date="2026 年 12 月 20 日">
 ## Linux 沙箱运行时、远程主机与 Firecracker 修复
 
