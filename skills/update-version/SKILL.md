@@ -8,16 +8,16 @@ description: Update Dockerman version and changelog. Use when releasing a new ve
 Updates the Dockerman website with a new version release.
 
 > **Single sources of truth:**
-> - **Version** lives in `apps/landing/src/app/siteConfig.ts` `latestVersion`. All components (`Navbar`, `Hero`, `SnapshotHero`) and the `downloads.ts` `VERSION` constant import from it; locale `hero.eyebrow` / `hero.metaVersion` use the `{{version}}` placeholder.
-> - **Release date** lives in `apps/landing/src/config/downloads.ts` `RELEASE_DATE` (ISO). It flows to the latest `history[]` entry, the Download page hero, and Hero `metaVersion` via `formatDate(downloadsConfig.latest.releaseDate, locale)` from `@/lib/format` + a `{{date}}` placeholder.
+> - **Version** lives in `apps/landing/src/app/siteConfig.ts` `latestVersion`. The home hero badge (`home/HomeHero.tsx`), `snapshot/SnapshotHero.tsx`, the JSON-LD `softwareVersion` on the home and vs-docker-desktop pages, and the `downloads.ts` `VERSION` constant import from it.
+> - **Release date** lives in `apps/landing/src/config/downloads.ts` `RELEASE_DATE` (ISO). It flows to the latest `history[]` entry and the Download page hero (`download.hero.kickerStable` = `"v{{version}} · {{date}} · latest stable"`, date formatted by `formatDate()` from `@/lib/format`).
 >
 > **Do not** reintroduce hardcoded version or date strings in those files.
 >
-> The historical / per-release locations (changelog MDX entries, README badges, locale tagline highlight phrases, the `release-x-y-z` slug) still need per-release edits, because they describe a specific release rather than "the latest version".
+> The historical / per-release locations (changelog MDX entries, README badges, the `release-x-y-z` slug) still need per-release edits, because they describe a specific release rather than "the latest version". Locale JSON files need no per-release edit.
 
 ## Input Format
 
-User provides changelog content in markdown format:
+The content usually comes from the app repository's `CHANGELOG.md` (`## [X.Y.Z] - YYYY-MM-DD` heading, Keep a Changelog style); the user may also paste it with a `## vX.Y.Z` heading:
 
 ```markdown
 ## vX.Y.Z
@@ -35,7 +35,7 @@ User provides changelog content in markdown format:
 
 ### 1. Extract Version Number and Date
 
-Parse `vX.Y.Z` from the first `## vX.Y.Z` heading. Use today's date as the release date.
+Parse the version from the first `## vX.Y.Z` or `## [X.Y.Z] - YYYY-MM-DD` heading. Use the date in that heading when present, otherwise today's date.
 
 Prepare the date in these formats — you'll need them in different files:
 
@@ -48,7 +48,7 @@ Prepare the date in these formats — you'll need them in different files:
 | es `D de mes de YYYY` | es changelog | `26 de abril de 2026` |
 | URL-encoded en | README release-date badge URL | `Apr%2026%2C%202026` |
 
-> Hero `metaVersion` no longer needs a per-locale date string — it interpolates `{{date}}`, with `formatDate()` deriving the localized date from the ISO `RELEASE_DATE` automatically.
+> The Download page hero needs no per-locale date string: it interpolates `{{date}}`, with `formatDate()` deriving the localized date from the ISO `RELEASE_DATE`.
 
 ### 2. Update `apps/landing/src/app/siteConfig.ts` (single source of truth for version)
 
@@ -57,10 +57,10 @@ latestVersion: 'X.Y.Z',  // no 'v' prefix
 ```
 
 This automatically propagates to:
-- `Navbar.tsx` brand badge (`v{siteConfig.latestVersion}`)
-- `Hero.tsx` terminal animation line + `eyebrow` (interpolated via `{{version}}`) + `metaVersion` (interpolated via `{{version}}` and `{{date}}`)
+- `HomeHero.tsx` badge (`v{siteConfig.latestVersion}`)
 - `SnapshotHero.tsx` `metaBuild` field
-- `downloads.ts` `VERSION` constant + latest `history[]` entry
+- JSON-LD `softwareVersion` on the home and vs-docker-desktop pages
+- `downloads.ts` `VERSION` constant + latest `history[]` entry, and through it the Download page hero and release table
 
 **Never** edit those files for the version literal — they already read `siteConfig.latestVersion` or `{{version}}`.
 
@@ -80,19 +80,7 @@ history: [
 
 The latest history entry uses the `VERSION` and `RELEASE_DATE` constants directly. Older entries remain literal.
 
-### 4. Update Locale Files in `packages/shared/src/locales/`
-
-Update all four (`en.json`, `zh.json`, `ja.json`, `es.json`). Two keys per file:
-
-- **`hero.eyebrow`** — keep the `v{{version}} — ` prefix; rewrite the highlight phrases for the new release (translated per locale).
-
-  Pattern: `"v{{version}} — <highlight 1>, <highlight 2>, <highlight 3>"`
-
-- **`hero.metaVersion`** — pure template `"v{{version}} · {{date}}"`. **Do not edit per release** — both placeholders are filled at runtime from `siteConfig.latestVersion` and `formatDate(downloadsConfig.latest.releaseDate, locale)`.
-
-The `{{version}}` placeholder is filled with `siteConfig.latestVersion` and `{{date}}` with the localized release date, so don't write either literal here.
-
-### 5. Convert Markdown to MDX and Prepend to All Four Changelog Locales
+### 4. Convert Markdown to MDX and Prepend to All Four Changelog Locales
 
 Per-locale changelog files (translate body for zh/ja/es):
 
@@ -107,6 +95,8 @@ Per-locale changelog files (translate body for zh/ja/es):
 2. Add a short H2 title summarizing the release
 3. Replace `**text:**` patterns with `<Bold>text:</Bold>`
 4. Preserve emoji prefixes
+5. Keep inline code in backticks; the changelog page and RSS feed render it as code
+6. Use the localized section headings already in each file (zh `✨ 新功能` / `🔧 改进` / `🐛 修复`, ja `✨ 新機能` / `🔧 改善` / `🐛 バグ修正`, es `✨ Novedades` / `🔧 Mejoras` / `🐛 Correcciones`)
 
 #### MDX Template
 
@@ -133,7 +123,7 @@ Brief description of what this release introduces.
 
 The version literal **does** appear in `<ChangelogEntry version="vX.Y.Z">` — that's intentional, because each entry is a historical record of a specific release.
 
-### 6. Update README Files
+### 5. Update README Files
 
 Update **all four** READMEs: `README.md` (en), `README.zh-CN.md`, `README.ja.md`, `README.es.md`.
 
@@ -146,9 +136,9 @@ Update version + release-date badges:
 
 URL encoding: spaces → `%20`, commas → `%2C`.
 
-### 7. Update README Features Section
+### 6. Update README Features Section
 
-Add new features to the Features section in **all four** READMEs:
+Add new features to the Features section in **all four** READMEs (skip this step for a release with only fixes):
 
 - One brief line per feature, no detailed sub-items
 - Add under the appropriate section (Container Management, Image Management, etc.) or create a new section
@@ -160,10 +150,10 @@ Add new features to the Features section in **all four** READMEs:
 |------|--------------|--------------|
 | `apps/landing/src/app/siteConfig.ts` | ✅ | `latestVersion` (single source of truth — propagates to all UI) |
 | `apps/landing/src/config/downloads.ts` | ✅ | `RELEASE_DATE` + prepend `history[]` entry (uses `VERSION`/`RELEASE_DATE` consts) |
-| `packages/shared/src/locales/{en,zh,ja,es}.json` | ✅ | `hero.eyebrow` only (rewrite tagline highlights). `hero.metaVersion` is a pure template — don't touch. |
+| `packages/shared/src/locales/{en,zh,ja,es}.json` | ❌ | Nothing per release. `download.releases.notes.<release-slug>` is optional; without it the release table shows `download.releases.fallbackNote` |
 | `apps/landing/src/content/changelog/{en,zh,ja,es}/page.mdx` | ✅ | Prepend new `<ChangelogEntry>` (×4 locales, body translated) |
 | `README.md` / `README.zh-CN.md` / `README.ja.md` / `README.es.md` | ✅ | Version + release-date badges + Features section |
-| `apps/landing/src/components/{shell/Navbar,landing/Hero,snapshot/SnapshotHero}.tsx` | ❌ | Already read `siteConfig.latestVersion` — never touch for a version bump |
+| `apps/landing/src/components/{home/HomeHero,snapshot/SnapshotHero}.tsx` | ❌ | Already read `siteConfig.latestVersion` — never touch for a version bump |
 
 ## Section Types Supported
 
@@ -186,15 +176,11 @@ Add new features to the Features section in **all four** READMEs:
 
 ### Single source of truth
 - [ ] `siteConfig.ts` `latestVersion` updated (without `v` prefix)
-- [ ] No new hardcoded `vX.Y.Z` strings introduced in `Navbar.tsx`, `Hero.tsx`, `SnapshotHero.tsx`, or locale JSON files
+- [ ] No new hardcoded `vX.Y.Z` strings introduced in `HomeHero.tsx`, `SnapshotHero.tsx`, or locale JSON files
 
 ### `downloads.ts`
 - [ ] `RELEASE_DATE` updated (ISO format)
 - [ ] New `history[]` entry prepended (using `VERSION` / `RELEASE_DATE` consts), prior entries kept
-
-### Locale files (×4 — en, zh, ja, es)
-- [ ] `hero.eyebrow` highlights rewritten (translated, `v{{version}}` placeholder kept)
-- [ ] `hero.metaVersion` left untouched (it's `"v{{version}} · {{date}}"` — both interpolated)
 
 ### Changelog MDX (×4 — en, zh, ja, es)
 - [ ] New `<ChangelogEntry>` prepended to each locale (body translated)
