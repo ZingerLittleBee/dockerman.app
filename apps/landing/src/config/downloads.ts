@@ -30,7 +30,7 @@ export interface DownloadsHistoryEntry {
 }
 
 const VERSION = siteConfig.latestVersion
-const RELEASE_DATE = '2026-12-21'
+const RELEASE_DATE = '2026-12-22'
 
 export const downloadsConfig: {
   asOf: string
@@ -104,7 +104,8 @@ export const downloadsConfig: {
     }
   },
   history: [
-    { version: VERSION, date: RELEASE_DATE, summarySlug: 'release-6-4-3' },
+    { version: VERSION, date: RELEASE_DATE, summarySlug: 'release-6-4-4' },
+    { version: '6.4.3', date: '2026-12-21', summarySlug: 'release-6-4-3' },
     { version: '6.4.2', date: '2026-12-20', summarySlug: 'release-6-4-2' },
     { version: '6.4.1', date: '2026-11-23', summarySlug: 'release-6-4-1' },
     { version: '6.4.0', date: '2026-11-23', summarySlug: 'release-6-4-0' },

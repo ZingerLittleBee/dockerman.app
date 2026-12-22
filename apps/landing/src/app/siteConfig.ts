@@ -14,7 +14,7 @@ export const siteConfig = {
     privacy: '/privacy',
     terms: '/terms'
   },
-  latestVersion: '6.4.3'
+  latestVersion: '6.4.4'
 }
 
 export type siteConfig = typeof siteConfig

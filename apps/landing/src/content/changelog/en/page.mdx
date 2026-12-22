@@ -1,3 +1,19 @@
+<ChangelogEntry version="v6.4.4" date="Dec 22, 2026">
+## Windows Installer PATH, Update & Uninstall Fixes, Ubuntu 26.04 deb
+
+Fixes the Windows installer replacing a long user `PATH`, updates and uninstalls that stopped or left files behind while the background daemon or the `dockerman` CLI was running, and the `.deb` failing to install on Ubuntu 26.04.
+
+### 🐛 Bug Fixes
+
+- 🪟 <Bold>Windows user PATH:</Bold> Stop the installer, including in-app updates, from replacing the user `PATH` with only the Dockerman `bin` folder when that `PATH` is 1024 characters or longer. `PATH` is now edited without a length limit and left untouched whenever it cannot be read or written safely. An overwritten `PATH` cannot be restored automatically: if yours contains only the Dockerman `bin` folder, add your other entries back, starting with `%USERPROFILE%\AppData\Local\Microsoft\WindowsApps`.
+- 🪟 <Bold>Windows updates:</Bold> Stop the background daemon and any running `dockerman` CLI before the installer replaces their files. In-app updates no longer stop on an `Error opening file for writing` prompt for `dockerman-daemon`, and the daemon and the `dockerman` command are upgraded together with the app instead of staying on the previous version.
+- 📦 <Bold>Updating an MSI install:</Bold> Stop the background daemon before an in-app update replaces an MSI install, so the update no longer stops on a `Files in Use` prompt that cannot close `dockerman-daemon`.
+- 🧹 <Bold>Windows uninstall:</Bold> Stop the background daemon and any running `dockerman` CLI, and remove the whole install directory, including the leftover `bin` folder, when the app is uninstalled.
+- ⌨️ <Bold>Windows CLI:</Bold> Start the background daemon from the `dockerman` command on `PATH`. Commands that need the daemon no longer fail with `failed to start Dockerman daemon: program not found` when the app has not started it.
+- 🐧 <Bold>Ubuntu 26.04:</Bold> Fix the `.deb` refusing to install with `policykit-1 but it is not installable` by depending on `polkitd`, which replaced that package.
+
+</ChangelogEntry>
+
 <ChangelogEntry version="v6.4.3" date="Dec 21, 2026">
 ## Sandbox Host Picker, AppImage Sandboxes & Fedora rpm Fixes
 

@@ -1,3 +1,19 @@
+<ChangelogEntry version="v6.4.4" date="2026 年 12 月 22 日">
+## Windows インストーラーの PATH、更新とアンインストールの修正、Ubuntu 26.04 の deb
+
+Windows インストーラーが長いユーザー `PATH` を置き換えてしまう問題、バックグラウンドデーモンや `dockerman` CLI の実行中に更新が止まったりアンインストール後にファイルが残ったりする問題、Ubuntu 26.04 で `.deb` をインストールできない問題を修正しました。
+
+### 🐛 バグ修正
+
+- 🪟 <Bold>Windows のユーザー PATH:</Bold> ユーザー `PATH` が 1024 文字以上の場合に、インストーラー（アプリ内更新を含む）が `PATH` を Dockerman の `bin` フォルダーだけに置き換えてしまう問題を修正しました。`PATH` は長さの制限なしに編集され、安全に読み書きできない場合は変更されません。上書きされた `PATH` は自動では復元できません。`PATH` に Dockerman の `bin` フォルダーしか残っていない場合は、`%USERPROFILE%\AppData\Local\Microsoft\WindowsApps` から順に、ほかのエントリを追加し直してください。
+- 🪟 <Bold>Windows での更新:</Bold> インストーラーがファイルを置き換える前に、バックグラウンドデーモンと実行中の `dockerman` CLI を停止するようにしました。アプリ内更新が `dockerman-daemon` に対する `Error opening file for writing` の確認で止まらなくなり、デーモンと `dockerman` コマンドは以前のバージョンのまま残らず、アプリと一緒に更新されます。
+- 📦 <Bold>MSI インストールの更新:</Bold> アプリ内更新が MSI インストールを置き換える前にバックグラウンドデーモンを停止し、`dockerman-daemon` を閉じられない `Files in Use` の確認で更新が止まる問題を修正しました。
+- 🧹 <Bold>Windows でのアンインストール:</Bold> アプリのアンインストール時に、バックグラウンドデーモンと実行中の `dockerman` CLI を停止し、これまで残っていた `bin` フォルダーを含むインストールディレクトリ全体を削除するようにしました。
+- ⌨️ <Bold>Windows の CLI:</Bold> `PATH` 上の `dockerman` コマンドからバックグラウンドデーモンを起動できるようにしました。アプリがデーモンを起動していない場合でも、デーモンを必要とするコマンドが `failed to start Dockerman daemon: program not found` で失敗しなくなりました。
+- 🐧 <Bold>Ubuntu 26.04:</Bold> `.deb` の依存関係を、`policykit-1` に代わる `polkitd` に変更し、`policykit-1 but it is not installable` と表示されてインストールできない問題を修正しました。
+
+</ChangelogEntry>
+
 <ChangelogEntry version="v6.4.3" date="2026 年 12 月 21 日">
 ## サンドボックスの作成先ホスト選択、AppImage のサンドボックスと Fedora の rpm の修正
 

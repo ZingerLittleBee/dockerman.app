@@ -1,3 +1,19 @@
+<ChangelogEntry version="v6.4.4" date="22 de diciembre de 2026">
+## Correcciones del PATH, las actualizaciones y la desinstalación en Windows, y deb en Ubuntu 26.04
+
+Corrige que el instalador de Windows reemplazara un `PATH` de usuario largo, las actualizaciones y desinstalaciones que se detenían o dejaban archivos con el daemon en segundo plano o la CLI `dockerman` en ejecución, y el `.deb` que no se instalaba en Ubuntu 26.04.
+
+### 🐛 Correcciones
+
+- 🪟 <Bold>PATH de usuario en Windows:</Bold> Evita que el instalador, incluidas las actualizaciones desde la app, reemplace el `PATH` del usuario por solo la carpeta `bin` de Dockerman cuando ese `PATH` tiene 1024 caracteres o más. El `PATH` ahora se edita sin límite de longitud y se deja intacto cuando no se puede leer o escribir con seguridad. Un `PATH` sobrescrito no se puede restaurar automáticamente: si el tuyo solo contiene la carpeta `bin` de Dockerman, vuelve a añadir tus demás entradas, empezando por `%USERPROFILE%\AppData\Local\Microsoft\WindowsApps`.
+- 🪟 <Bold>Actualizaciones en Windows:</Bold> Detiene el daemon en segundo plano y cualquier CLI `dockerman` en ejecución antes de que el instalador reemplace sus archivos. Las actualizaciones desde la app ya no se detienen en un aviso `Error opening file for writing` para `dockerman-daemon`, y el daemon y el comando `dockerman` se actualizan junto con la app en lugar de quedarse en la versión anterior.
+- 📦 <Bold>Actualización de una instalación MSI:</Bold> Detiene el daemon en segundo plano antes de que una actualización desde la app reemplace una instalación MSI, de modo que la actualización ya no se detiene en un aviso `Files in Use` que no puede cerrar `dockerman-daemon`.
+- 🧹 <Bold>Desinstalación en Windows:</Bold> Detiene el daemon en segundo plano y cualquier CLI `dockerman` en ejecución, y elimina todo el directorio de instalación, incluida la carpeta `bin` que antes quedaba, al desinstalar la app.
+- ⌨️ <Bold>CLI en Windows:</Bold> Inicia el daemon en segundo plano desde el comando `dockerman` del `PATH`. Los comandos que necesitan el daemon ya no fallan con `failed to start Dockerman daemon: program not found` cuando la app no lo ha iniciado.
+- 🐧 <Bold>Ubuntu 26.04:</Bold> Corrige que el `.deb` se negara a instalarse con `policykit-1 but it is not installable` al depender de `polkitd`, que reemplazó a ese paquete.
+
+</ChangelogEntry>
+
 <ChangelogEntry version="v6.4.3" date="21 de diciembre de 2026">
 ## Selector de host de Sandbox, sandboxes en AppImage y correcciones del rpm en Fedora
 

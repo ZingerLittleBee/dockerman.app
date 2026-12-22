@@ -1,3 +1,19 @@
+<ChangelogEntry version="v6.4.4" date="2026 年 12 月 22 日">
+## Windows 安装程序 PATH、更新与卸载修复，Ubuntu 26.04 deb
+
+修复 Windows 安装程序覆盖较长的用户 `PATH`、后台守护进程或 `dockerman` CLI 运行时更新中断或卸载留下文件，以及 `.deb` 在 Ubuntu 26.04 上无法安装的问题。
+
+### 🐛 修复
+
+- 🪟 <Bold>Windows 用户 PATH:</Bold> 用户 `PATH` 达到或超过 1024 个字符时，安装程序（包括应用内更新）不再把它替换成只剩 Dockerman 的 `bin` 目录。现在编辑 `PATH` 不受长度限制，无法安全读取或写入时会保持原样。已被覆盖的 `PATH` 无法自动恢复：如果你的 `PATH` 只剩 Dockerman 的 `bin` 目录，请手动补回其他条目，先补 `%USERPROFILE%\AppData\Local\Microsoft\WindowsApps`。
+- 🪟 <Bold>Windows 更新:</Bold> 安装程序替换文件前，会先停止后台守护进程和正在运行的 `dockerman` CLI。应用内更新不再停在针对 `dockerman-daemon` 的 `Error opening file for writing` 提示上，守护进程和 `dockerman` 命令会随应用一起升级，不再停留在旧版本。
+- 📦 <Bold>更新 MSI 安装:</Bold> 应用内更新替换 MSI 安装前，会先停止后台守护进程，更新不再停在无法关闭 `dockerman-daemon` 的 `Files in Use` 提示上。
+- 🧹 <Bold>Windows 卸载:</Bold> 卸载应用时会停止后台守护进程和正在运行的 `dockerman` CLI，并删除整个安装目录，包括之前会留下的 `bin` 目录。
+- ⌨️ <Bold>Windows CLI:</Bold> `PATH` 中的 `dockerman` 命令现在可以自行启动后台守护进程。应用尚未启动守护进程时，需要守护进程的命令不再报 `failed to start Dockerman daemon: program not found`。
+- 🐧 <Bold>Ubuntu 26.04:</Bold> `.deb` 改为依赖取代了 `policykit-1` 的 `polkitd`，修复安装时报 `policykit-1 but it is not installable` 而无法安装的问题。
+
+</ChangelogEntry>
+
 <ChangelogEntry version="v6.4.3" date="2026 年 12 月 21 日">
 ## 沙箱目标主机选择、AppImage 沙箱与 Fedora rpm 修复
 
